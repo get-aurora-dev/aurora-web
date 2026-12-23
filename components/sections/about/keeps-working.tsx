@@ -1,100 +1,21 @@
 "use client";
 
-import { WhenNear } from "@/components/motion";
-import { BreezeWindow } from "@/components/plasma/breeze-window";
-import { Icon, icons } from "@/components/plasma/icons";
+import { useStep, WhenNear } from "@/components/motion";
+import {
+  isRollingBack,
+  SystemTower,
+  towerPace,
+} from "@/components/sections/about/system-tower";
 import SpotlightCard from "@/components/SpotlightCard";
 import { cn } from "@/lib/utils";
-import {
-  ArrowUpRight,
-  Check,
-  CodeXml,
-  Cpu,
-  RefreshCw,
-  RotateCcw,
-  WandSparkles,
-} from "lucide-react";
+import { ArrowUpRight, CodeXml, Cpu, Heart, WandSparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import type { ReactNode } from "react";
 
-const { kde } = icons;
-
 const BazaarWindow = dynamic(() =>
   import("@/components/plasma/bazaar-window").then((m) => m.BazaarWindow),
 );
-
-/** Pure illustration: the text next to it says the same. */
-function Window({
-  title,
-  icon,
-  children,
-}: {
-  title: string;
-  icon: ReactNode;
-  children: ReactNode;
-}) {
-  return (
-    <BreezeWindow aria-hidden title={title} icon={icon}>
-      <div className="flex flex-col gap-3 p-4 select-none md:p-6">
-        {children}
-      </div>
-    </BreezeWindow>
-  );
-}
-
-const rowStyle = "flex items-center gap-3 rounded-lg bg-white/5 p-3";
-
-function UpdatesWindow() {
-  return (
-    <Window title="Updates" icon={<RefreshCw className="size-4" />}>
-      <strong>Everything is up to date</strong>
-      {[
-        ["Aurora", "Ready for next restart"],
-        ["Apps", "Updated in the background"],
-        ["Homebrew", "Up to date"],
-        ["Firmware", "Up to date"],
-      ].map(([name, status]) => (
-        <div key={name} className={rowStyle}>
-          <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#27ae60]">
-            <Check className="size-3" strokeWidth={3} />
-          </span>
-          <span className="flex-1">{name}</span>
-          <span className="text-right text-sm text-zinc-400">{status}</span>
-        </div>
-      ))}
-    </Window>
-  );
-}
-
-function RollbackWindow() {
-  return (
-    <Window title="Boot Menu" icon={<RotateCcw className="size-4" />}>
-      <div className={rowStyle}>
-        <span className="flex-1">
-          Aurora
-          <span className="block text-sm text-zinc-400">This week</span>
-        </span>
-      </div>
-      <div
-        className={cn(rowStyle, "bg-aurora-blue/15 ring-1 ring-aurora-blue/60")}
-      >
-        <span className="flex-1">
-          Aurora
-          <span className="block text-sm text-zinc-400">Last week</span>
-        </span>
-        <span className="flex items-center gap-1.5 rounded-full bg-aurora-blue px-3 py-1 text-sm font-semibold text-gray-950">
-          <RotateCcw className="size-3.5" /> Go back
-        </span>
-      </div>
-      <div className={rowStyle}>
-        <Icon src={kde.places.home} className="size-8" />
-        <span className="flex-1">Your files</span>
-        <span className="text-sm text-zinc-400">Untouched</span>
-      </div>
-    </Window>
-  );
-}
 
 export function TextLink({
   href,
@@ -115,22 +36,46 @@ export function TextLink({
   );
 }
 
+/** The tower acts out both texts; the one it is showing lights up. */
+function Updates() {
+  const t = useTranslations("Keeps-Working");
+  const [ref, step] = useStep(4000, towerPace);
+  const active = isRollingBack(step) ? "rollback" : "updates";
+
+  return (
+    <div
+      ref={ref}
+      className="grid w-full items-center gap-8 lg:grid-cols-2 lg:gap-20"
+    >
+      <SystemTower step={step} />
+      <div className="space-y-10">
+        {(["updates", "rollback"] as const).map((id) => (
+          <div
+            key={id}
+            className={cn(
+              "border-l-4 pl-6 transition-colors duration-700",
+              id !== active && "border-white/10",
+              id === active &&
+                (id === "updates"
+                  ? "border-aurora-blue"
+                  : "border-aurora-lightorange"),
+            )}
+          >
+            <h3 className="text-3xl font-bold text-balance lg:text-4xl">
+              {t(`${id}-title`)}
+            </h3>
+            <p className="mt-3 text-xl leading-relaxed text-zinc-300">
+              {t(`${id}-text`)}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function KeepsWorking() {
   const t = useTranslations("Keeps-Working");
-
-  const features = [
-    { id: "updates", window: <UpdatesWindow /> },
-    { id: "rollback", window: <RollbackWindow /> },
-    {
-      id: "apps",
-      window: (
-        <WhenNear className="h-[36rem] min-w-0">
-          <BazaarWindow />
-        </WhenNear>
-      ),
-      href: "https://flathub.org",
-    },
-  ] as const;
 
   const extras = [
     { id: "hardware", icon: Cpu },
@@ -147,28 +92,50 @@ export default function KeepsWorking() {
         <p className="mt-4 text-xl text-balance">{t("subtitle")}</p>
       </div>
 
-      {features.map(({ id, window, ...rest }) => (
-        <div
-          key={id}
-          className={cn(
-            "group grid w-full items-center gap-8 lg:gap-20",
-            id === "apps" ? "lg:grid-cols-[2fr_1fr]" : "lg:grid-cols-2",
-          )}
-        >
-          <div className="lg:group-even:order-last">
-            <h3 className="text-3xl font-bold text-balance lg:text-5xl">
-              {t(`${id}-title`)}
-            </h3>
-            <p className="mt-4 text-xl leading-relaxed text-zinc-300">
-              {t(`${id}-text`)}
-            </p>
-            {"href" in rest && (
-              <TextLink href={rest.href}>{t(`${id}-link`)}</TextLink>
-            )}
+      <Updates />
+
+      <div className="grid w-full items-center gap-8 lg:grid-cols-[1fr_2fr] lg:gap-20">
+        <div>
+          <h3 className="text-3xl font-bold text-balance lg:text-5xl">
+            {t("apps-title")}
+          </h3>
+          <p className="mt-4 text-xl leading-relaxed text-zinc-300">
+            {t.rich("apps-text", {
+              flathub: (name) => (
+                <a
+                  href="https://flathub.org"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-aurora-blue underline underline-offset-4 hover:no-underline"
+                >
+                  {name}
+                </a>
+              ),
+            })}
+          </p>
+          <div className="mt-6 flex flex-col gap-3 text-lg font-bold">
+            <a
+              href="https://ko-fi.com/kolunmi"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center justify-center gap-3 rounded-2xl bg-aurora-blue p-3 text-gray-950 transition-colors hover:bg-aurora-blue/85"
+            >
+              <Heart className="size-5 fill-current" /> {t("apps-donate")}
+            </a>
+            <a
+              href="https://usebazaar.org/"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center justify-center gap-3 rounded-2xl border border-aurora-blue p-3 transition-colors hover:bg-aurora-blue/10"
+            >
+              {t("apps-discover")} <ArrowUpRight className="size-5" />
+            </a>
           </div>
-          {window}
         </div>
-      ))}
+        <WhenNear className="h-[36rem] min-w-0">
+          <BazaarWindow />
+        </WhenNear>
+      </div>
 
       <div className="grid w-full gap-6 lg:grid-cols-3">
         {extras.map(({ id, icon: ExtraIcon, ...rest }) => (

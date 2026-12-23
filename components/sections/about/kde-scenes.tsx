@@ -3,36 +3,12 @@
 import { BreezeSymbol } from "@/components/plasma/breeze-window";
 import { notoSans } from "@/components/plasma/font";
 import { Icon, icons } from "@/components/plasma/icons";
-import {
-  useAnimating,
-  useMotionOff,
-  usePauseOffscreen,
-} from "@/components/motion";
+import { usePauseOffscreen, useStep } from "@/components/motion";
 import { cn } from "@/lib/utils";
 import { Image, Laptop, Link, MessageCircle, Search } from "lucide-react";
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { type CSSProperties, useRef } from "react";
 
 const { kde, apps } = icons;
-
-/** Counts through `count` steps, only while on screen and motion is welcome. */
-function useStep(count: number, ms: number | ((step: number) => number)) {
-  const ref = useRef<HTMLDivElement>(null);
-  const animating = useAnimating(ref, 0.4);
-  const off = useMotionOff();
-  const [step, setStep] = useState(0);
-
-  useEffect(() => {
-    if (!animating) return;
-    const wait = typeof ms === "number" ? ms : ms(step);
-    const id = setInterval(() => {
-      if (!document.hidden) setStep((step + 1) % count);
-    }, wait);
-    return () => clearInterval(id);
-  }, [animating, count, ms, step]);
-
-  // Switched off, every scene rests on its first, complete picture.
-  return [ref, off ? 0 : step] as const;
-}
 
 const dark = {
   "--window": "#202326",

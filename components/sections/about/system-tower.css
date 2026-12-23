@@ -1,0 +1,255 @@
+/* A tower of real 3D cubes. Only transforms and opacity change. */
+
+.tower {
+  --size: 108px;
+
+  position: relative;
+  height: 29rem;
+  overflow: hidden;
+}
+
+.tower__scene {
+  position: absolute;
+  bottom: 3.5rem;
+  left: calc(50% - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+  transform: rotateX(-24deg) rotateY(-38deg);
+  transform-style: preserve-3d;
+}
+
+.tower-block {
+  --y: calc(var(--level) * -1 * var(--size));
+
+  position: absolute;
+  inset: 0;
+  transform: translate3d(0, var(--y), 0);
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.tower-block[data-state="sunk"] {
+  transform: translate3d(0, var(--size), 0);
+}
+
+.tower-block[data-state="landing"] {
+  animation: tower-land 0.8s both;
+}
+
+.tower-block[data-state="broken"] {
+  animation: tower-wobble 0.4s ease-in-out infinite;
+}
+
+.tower-block[data-state="falling"] {
+  animation: tower-fall 0.7s both;
+}
+
+/* Fading happens on the faces: on the cube itself it would flatten it. */
+.tower-face {
+  --line: inset 0 0 0 1px rgb(255 255 255 / 0.2);
+
+  position: absolute;
+  inset: -0.5px; /* The sides overlap by a hair, so no gap shows. */
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #232b50;
+  box-shadow: var(--line);
+  color: #fff;
+  backface-visibility: hidden;
+  transition: opacity 0.5s ease;
+}
+
+.tower-block:is([data-state="waiting"], [data-state="sunk"]) .tower-face {
+  opacity: 0;
+}
+
+.tower-block[data-state="sunk"] .tower-face {
+  transition-duration: 0.2s;
+}
+
+.tower-block[data-state="falling"] .tower-face {
+  opacity: 0;
+  transition: opacity 0.2s ease 0.5s;
+}
+
+/* Two layers of light, faded in when a system runs or breaks. */
+.tower-face::before,
+.tower-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: var(--line);
+  opacity: 0;
+  /* The old system keeps running until the new one has landed. */
+  transition: opacity 0.3s ease 0.5s;
+}
+
+.tower-face::before {
+  background: linear-gradient(
+    135deg,
+    var(--color-aurora-blue),
+    var(--color-aurora-darkblue) 55%,
+    var(--color-aurora-orangina)
+  );
+}
+
+.tower-face::after {
+  background: linear-gradient(135deg, #ff7a6b, #b3182f);
+}
+
+.tower-block:is([data-state="broken"], [data-state="falling"])
+  .tower-face::after {
+  transition-delay: 0s;
+}
+
+/* Rolled back: this one is on again right away. */
+.tower-block[data-state="running"] .tower-face::before {
+  transition-delay: 0.1s;
+}
+
+.tower-block:is([data-state="landing"], [data-state="running"])
+  .tower-face::before,
+.tower-block:is([data-state="broken"], [data-state="falling"])
+  .tower-face::after {
+  opacity: 1;
+}
+
+.tower-face > * {
+  position: relative;
+  z-index: 1;
+  width: 52%;
+  opacity: 0.35;
+  transition: opacity 0.5s ease;
+}
+
+.tower-face > svg {
+  height: auto;
+}
+
+.tower-block:is(
+    [data-state="landing"],
+    [data-state="running"],
+    [data-state="broken"],
+    [data-state="falling"]
+  )
+  .tower-face
+  > * {
+  opacity: 1;
+}
+
+/* Each side catches a different amount of light. */
+.tower-face--front {
+  transform: translateZ(calc(var(--size) / 2));
+}
+
+.tower-face--right {
+  transform: rotateY(90deg) translateZ(calc(var(--size) / 2));
+  filter: brightness(0.72);
+}
+
+.tower-face--back {
+  transform: rotateY(180deg) translateZ(calc(var(--size) / 2));
+}
+
+.tower-face--left {
+  transform: rotateY(-90deg) translateZ(calc(var(--size) / 2));
+}
+
+.tower-face--top {
+  transform: rotateX(90deg) translateZ(calc(var(--size) / 2));
+  filter: brightness(1.25);
+}
+
+.tower-face--bottom {
+  transform: rotateX(-90deg) translateZ(calc(var(--size) / 2));
+}
+
+/* Every step lists the same functions, or the browser invents its own path. */
+@keyframes tower-land {
+  0% {
+    transform: translate3d(0, calc(var(--y) - var(--size) * 2), 0)
+      rotateY(-90deg) rotateZ(0);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.8, 0.7);
+  }
+  62% {
+    transform: translate3d(0, var(--y), 0) rotateY(0) rotateZ(0);
+    animation-timing-function: ease-out;
+  }
+  78% {
+    transform: translate3d(0, calc(var(--y) - 12px), 0) rotateY(0) rotateZ(0);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translate3d(0, var(--y), 0) rotateY(0) rotateZ(0);
+  }
+}
+
+@keyframes tower-wobble {
+  0%,
+  100% {
+    transform: translate3d(0, var(--y), 0) rotateZ(0);
+  }
+  25% {
+    transform: translate3d(-3px, var(--y), 0) rotateZ(-3deg);
+  }
+  75% {
+    transform: translate3d(5px, var(--y), 0) rotateZ(4deg);
+  }
+}
+
+/* Leans out, tips over the edge, then gravity takes over. */
+@keyframes tower-fall {
+  0% {
+    transform: translate3d(0, var(--y), 0) rotateZ(0);
+    animation-timing-function: ease-in;
+  }
+  28% {
+    transform: translate3d(calc(var(--size) * 0.42), calc(var(--y) - 4px), 0)
+      rotateZ(16deg);
+    animation-timing-function: linear;
+  }
+  45% {
+    transform: translate3d(
+        calc(var(--size) * 0.95),
+        calc(var(--y) + var(--size) * 0.18),
+        0
+      )
+      rotateZ(55deg);
+    animation-timing-function: linear;
+  }
+  62% {
+    transform: translate3d(
+        calc(var(--size) * 1.35),
+        calc(var(--y) + var(--size) * 0.75),
+        0
+      )
+      rotateZ(98deg);
+    animation-timing-function: linear;
+  }
+  80% {
+    transform: translate3d(
+        calc(var(--size) * 1.7),
+        calc(var(--y) + var(--size) * 1.65),
+        0
+      )
+      rotateZ(142deg);
+    animation-timing-function: linear;
+  }
+  100% {
+    transform: translate3d(
+        calc(var(--size) * 2),
+        calc(var(--y) + var(--size) * 2.9),
+        0
+      )
+      rotateZ(190deg);
+  }
+}
+
+@media (width < 40rem) {
+  .tower {
+    --size: 72px;
+
+    height: 21rem;
+  }
+}
