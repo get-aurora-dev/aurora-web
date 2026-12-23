@@ -1,156 +1,141 @@
 "use client";
-import { useTranslations, useLocale } from "next-intl";
-import React, { Suspense, use, useMemo } from "react";
-import { parseFeed } from "@rowanmanning/feed-parser";
-import { ArrowRight, Calendar, ExternalLink } from "lucide-react";
-import { ErrorBoundary } from "react-error-boundary";
 
-async function getRecentBlogPosts() {
-  const res = await fetch("https://docs.getaurora.dev/blog/rss.xml");
-  if (!res.ok) throw new Error("Failed to fetch");
-  const text = await res.text();
-  const feed = parseFeed(text);
-  const recentPosts = feed.items?.slice(0, 5) || [];
-  return recentPosts;
+import { cn } from "@/lib/utils";
+import { ArrowRight } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import { type RefObject, useEffect, useState } from "react";
+
+const BLOG = "https://docs.getaurora.dev/blog";
+
+type Post = {
+  title: string;
+  url: string;
+  description?: string;
+  published: Date;
+  authors: string;
+};
+
+async function getRecentPosts(): Promise<Post[]> {
+  const res = await fetch(`${BLOG}/rss.xml`);
+  if (!res.ok) throw new Error(`Feed answered ${res.status}`);
+  const feed = new DOMParser().parseFromString(await res.text(), "text/xml");
+  if (feed.querySelector("parsererror")) throw new Error("Feed is not valid");
+
+  return [...feed.querySelectorAll("item")]
+    .map((item) => {
+      const text = (tag: string) =>
+        item.querySelector(tag)?.textContent?.trim() ?? "";
+      const title = text("title");
+      const description = text("description").replace(/<[^>]*>/g, "");
+      return {
+        title,
+        url: text("link"),
+        // Many descriptions only repeat the title.
+        description: title.toLowerCase().includes(description.toLowerCase())
+          ? undefined
+          : description,
+        published: new Date(text("pubDate")),
+        // RSS writes authors as "mail@example.org (Name)".
+        authors: [...item.querySelectorAll("author")]
+          .map(({ textContent }) => textContent?.match(/\((.+)\)/)?.[1])
+          .filter(Boolean)
+          .join(", "),
+      };
+    })
+    .filter(({ title, url }) => title && url.startsWith(BLOG))
+    .slice(0, 3);
 }
 
+const card =
+  "min-h-60 rounded-3xl lg:min-h-76 border border-zinc-500/40 bg-night";
+
+function PostCard({ post }: { post: Post }) {
+  const locale = useLocale();
+
+  return (
+    <a
+      href={post.url}
+      target="_blank"
+      rel="noreferrer"
+      className={cn(
+        card,
+        "group flex flex-col p-8 transition-colors hover:border-aurora-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aurora-blue",
+      )}
+    >
+      <p className="text-sm text-zinc-400">
+        {/* Published at midnight UTC; local time could show the day before. */}
+        {post.published.toLocaleDateString(locale, {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+          timeZone: "UTC",
+        })}
+      </p>
+      <h3 className="mt-3 text-2xl font-semibold text-balance transition-colors group-hover:text-aurora-blue">
+        {post.title}
+      </h3>
+      {post.description && (
+        <p className="mt-2 line-clamp-2 text-lg text-zinc-300">
+          {post.description}
+        </p>
+      )}
+      <p className="mt-auto pt-6 text-sm text-zinc-400">{post.authors}</p>
+    </a>
+  );
+}
 
 export default function NewsFromBlog({
   newsRef,
 }: {
-  newsRef: React.RefObject<HTMLDivElement | null>;
+  newsRef: RefObject<HTMLDivElement | null>;
 }) {
   const t = useTranslations("News");
-  const recentPostsPromise = useMemo(getRecentBlogPosts, []);
-  return <ErrorBoundary fallback={
-    <div className={"flex w-full flex-col items-center justify-center gap-8"}>
-      <h1
-        className={
-          "bg-linear-to-r from-aurora-blue to-aurora-lightorange bg-clip-text text-4xl font-bold text-transparent lg:text-7xl"
-        }
-      >
-        {t("title")}
-      </h1>
-      <div className={"text-red-400"}>{t("failed-to-load")}</div>
-    </div>
-  }>
-    <Suspense fallback={<div className={"flex w-full flex-col items-center justify-center gap-8"}>
-      <h1
-        className={
-          "bg-linear-to-r from-aurora-blue to-aurora-lightorange bg-clip-text text-4xl font-bold text-transparent lg:text-7xl"
-        }
-      >
-        {t("latest-from-blog")}
-      </h1>
-      <div className={"animate-pulse text-gray-400"}>
-        {t("loading")}
-      </div>
-    </div>}>
-      <NewsFromBlogInnerComponent newsRef={newsRef} recentPostsPromise={recentPostsPromise} />
-    </Suspense>
-  </ErrorBoundary>
+  // Loaded in the browser only: posts baked in at build time would no longer
+  // match once a new one is out.
+  const [posts, setPosts] = useState<Post[] | "failed">();
 
-}
+  useEffect(() => {
+    getRecentPosts().then(setPosts, () => setPosts("failed"));
+  }, []);
 
-function NewsFromBlogInnerComponent({
-  newsRef,
-  recentPostsPromise
-}: {
-  newsRef: React.RefObject<HTMLDivElement | null>;
-  recentPostsPromise: ReturnType<typeof getRecentBlogPosts>;
-}) {
-  const t = useTranslations("News");
-  const recentPosts = use(recentPostsPromise);
-  const locale = useLocale();
   return (
-    <div
+    <section
       ref={newsRef}
-      className={"flex w-full flex-col items-center justify-center gap-8"}
+      className="flex w-full max-w-(--breakpoint-xl) scroll-mt-28 flex-col items-center gap-10"
     >
-      <div className={"flex flex-row items-center justify-center gap-5"}>
-        <h1
-          className={
-            "bg-linear-to-r from-aurora-blue to-aurora-lightorange bg-clip-text text-4xl font-bold text-transparent lg:text-7xl"
-          }
-        >
-          {t("title")}{" "}
-        </h1>
+      <div className="text-center">
+        <h2 className="bg-linear-to-r from-aurora-blue to-aurora-lightorange bg-clip-text py-2 text-4xl font-bold text-transparent lg:text-7xl">
+          {t("title")}
+        </h2>
+        <p className="mt-4 text-xl">{t("latest-from-blog")}</p>
       </div>
 
-      <div className="w-full max-w-4xl overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/50 backdrop-blur-xs">
-        {recentPosts.length > 0 ? (
-          recentPosts.map((post, index) => {
-            const publishedDate = post.published
-              ? new Date(post.published).toLocaleDateString(locale, {
-                year: "numeric",
-                month: "short",
-                day: "numeric",
-              })
-              : "No date";
-
-            return (
-              <div key={index} className="relative">
-                <a
-                  href={post.url!}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex gap-6 p-6 transition-all duration-200 hover:bg-zinc-800/50"
-                >
-                  {/* Content */}
-                  <div className="flex min-w-0 flex-1 flex-col gap-2">
-                    <div className="flex items-start gap-4">
-                      <h3 className="flex-1 text-lg font-semibold text-white transition-colors group-hover:text-aurora-blue">
-                        {post.title}
-                      </h3>
-                      <ExternalLink className="mt-0.5 h-4 w-4 shrink-0 text-gray-500 transition-colors group-hover:text-aurora-blue" />
-                    </div>
-
-                    {post.description && (
-                      <p className="line-clamp-2 text-sm text-gray-400">
-                        {post.description.replace(/<[^>]*>/g, "")}
-                      </p>
-                    )}
-
-                    <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500">
-                      {post.authors && post.authors.length > 0 && (
-                        <span className="font-medium">
-                          {post.authors.map((author) => author.name).join(", ")}
-                        </span>
-                      )}
-                      <div className="flex items-center gap-1.5">
-                        <Calendar className="h-4 w-4" />
-                        <span>{publishedDate}</span>
-                      </div>
-                    </div>
-                  </div>
-                </a>
-
-                {/* Separator line, except for last item */}
-                {index < recentPosts.length - 1 && (
-                  <div className="mx-6 border-t border-zinc-800" />
-                )}
-              </div>
-            );
-          })
-        ) : (
-          <div className="p-6 text-center text-gray-400">
-            {t("no-posts")}
-          </div>
-        )}
-      </div>
-
-      {/* View All Posts Link - Separate from the card */}
-      {recentPosts.length > 0 && (
-        <a
-          href="https://docs.getaurora.dev/blog"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group flex items-center justify-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900/30 px-6 py-3 text-sm font-medium text-gray-300 backdrop-blur-xs transition-all duration-200 hover:border-aurora-blue hover:bg-zinc-800/50 hover:text-aurora-blue"
-        >
-          <span>{t("view-all")}</span>
-          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-        </a>
+      {posts === "failed" || posts?.length === 0 ? (
+        <div className="flex flex-col items-center gap-4 text-xl text-zinc-300">
+          <img src="/art/characters/small/echo.webp" alt="" className="h-60" />
+          {t(posts === "failed" ? "failed-to-load" : "no-posts")}
+        </div>
+      ) : (
+        <div className="grid w-full gap-6 lg:grid-cols-3" aria-busy={!posts}>
+          {posts
+            ? posts.map((post) => <PostCard key={post.url} post={post} />)
+            : [0, 1, 2].map((i) => (
+                <div key={i} className={cn(card, "motion-safe:animate-pulse")}>
+                  {i === 0 && <span className="sr-only">{t("loading")}</span>}
+                </div>
+              ))}
+        </div>
       )}
-    </div>
+
+      <a
+        href={BLOG}
+        target="_blank"
+        rel="noreferrer"
+        className="group inline-flex items-center gap-1 text-lg font-semibold text-aurora-blue underline-offset-4 hover:underline"
+      >
+        {t("view-all")}
+        <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
+      </a>
+    </section>
   );
 }
