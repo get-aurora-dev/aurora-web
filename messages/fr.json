@@ -183,6 +183,23 @@
 		"get-aurora": "Obtenir Aurora",
 		"close": "Fermer"
 	},
+	"KDE-Plasma": {
+		"customize-title": "Faites-en le vôtre.",
+		"customize-text": "Déplacez le tableau de bord, changez de thème, ajoutez des widgets. Plasma peut même accorder sa couleur d'accentuation à votre fond d'écran.",
+		"krunner-title": "Commencez simplement à taper.",
+		"krunner-text": "Appuyez sur Alt+Espace pour ouvrir des applications, trouver des fichiers, faire un calcul rapide ou convertir des unités.",
+		"tiling-title": "Des fenêtres bien à leur place.",
+		"tiling-text": "Appuyez sur Méta+T pour dessiner votre propre disposition, puis maintenez Maj en déplaçant une fenêtre pour l'y ancrer.",
+		"connect-title": "Votre téléphone, connecté.",
+		"connect-text": "KDE Connect partage les fichiers, les notifications et le presse-papiers entre votre téléphone et votre PC.",
+		"apps-title": "Plus qu'un bureau.",
+		"apps-text": "KDE crée aussi d'excellentes applications. Montez des vidéos dans Kdenlive, lisez des documents dans Okular ou explorez le ciel nocturne dans KStars.",
+		"apps-link": "Voir toutes les applications KDE",
+		"support-title": "Sur les épaules de KDE.",
+		"support-text": "Plasma est un logiciel libre, créé par une communauté mondiale. S'il vous plaît, pensez à donner en retour.",
+		"support-donate": "Faire un don à KDE",
+		"support-discover": "Découvrir Plasma"
+	},
 	"Your-New-Desktop": {
 		"title": "Voici votre nouveau bureau.",
 		"subtitle": "Sentez-vous comme chez vous dès les premiers instants. Sans distraction ni publicité. Développez plus vite que jamais. Explorez la galaxie. Écrivez votre prochain roman.",

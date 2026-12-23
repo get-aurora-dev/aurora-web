@@ -1,5 +1,6 @@
 import Contributors from "@/components/sections/contributors";
 import AboutDocs from "@/components/sections/about/docs";
+import KdePlasma from "@/components/sections/about/kde-plasma";
 import YourNewDesktop from "@/components/sections/about/your-new-desktop";
 import KeepsWorking from "@/components/sections/about/keeps-working";
 import ForDevelopers from "@/components/sections/about/for-developers";
@@ -23,6 +24,7 @@ export default function AboutAuroraNew({
       <div ref={aboutRef} className={"relative z-10 flex flex-row gap-10"}>
         <div className="flex w-full min-w-0 flex-col items-center justify-center gap-28 lg:gap-44">
           <YourNewDesktop />
+          <KdePlasma />
           <KeepsWorking />
           <ForDevelopers />
           <Contributors />

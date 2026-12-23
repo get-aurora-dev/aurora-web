@@ -183,6 +183,23 @@
 		"get-aurora": "Obter Aurora",
 		"close": "Fechar"
 	},
+	"KDE-Plasma": {
+		"customize-title": "Torna-o teu.",
+		"customize-text": "Move o painel, muda o tema, adiciona widgets. O Plasma até consegue adaptar a cor de destaque ao teu papel de parede.",
+		"krunner-title": "Basta começar a escrever.",
+		"krunner-text": "Prime Alt+Espaço para abrir aplicações, encontrar ficheiros, fazer contas rápidas ou converter unidades.",
+		"tiling-title": "Janelas que encaixam no lugar.",
+		"tiling-text": "Prime Meta+T para desenhares a tua própria disposição e mantém Shift premido ao arrastar uma janela para a encaixar.",
+		"connect-title": "O teu telemóvel, ligado.",
+		"connect-text": "O KDE Connect partilha ficheiros, notificações e a área de transferência entre o teu telemóvel e o teu PC.",
+		"apps-title": "Mais do que um ambiente de trabalho.",
+		"apps-text": "O KDE também faz ótimas aplicações. Edita vídeos no Kdenlive, lê documentos no Okular ou explora o céu noturno no KStars.",
+		"apps-link": "Ver todas as aplicações do KDE",
+		"support-title": "Aos ombros do KDE.",
+		"support-text": "O Plasma é software livre, feito por uma comunidade mundial. Se gostas dele, considera retribuir.",
+		"support-donate": "Doar ao KDE",
+		"support-discover": "Descobrir o Plasma"
+	},
 	"Your-New-Desktop": {
 		"title": "Este é o teu novo ambiente de trabalho.",
 		"subtitle": "Liga e sente-te em casa ao usar o teu computador, desde o primeiro momento. Sem distrações ou publicidade. Desenvolve mais rápido do que nunca. Explora a galáxia. Escreve o teu próximo romance.",

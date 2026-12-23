@@ -88,6 +88,59 @@
       height: 0;
     }
   }
+  @keyframes kde-deliver {
+    from {
+      opacity: 0;
+      transform: translateX(var(--from));
+    }
+    20%,
+    80% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      transform: none;
+    }
+  }
+  @keyframes kde-receive {
+    50% {
+      transform: scale(1.12);
+    }
+  }
+  @keyframes kde-drift {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  /* A gust now and then: between two of them nothing is redrawn. */
+  @keyframes kde-sway {
+    0%,
+    30%,
+    100% {
+      transform: rotate(0);
+    }
+    7% {
+      transform: rotate(5deg);
+    }
+    14% {
+      transform: rotate(-3deg);
+    }
+    22% {
+      transform: rotate(1.5deg);
+    }
+  }
+  @keyframes kde-heartbeat {
+    0%,
+    8%,
+    15%,
+    100% {
+      transform: scale(1);
+    }
+    4%,
+    11% {
+      transform: scale(1.2);
+    }
+  }
   @keyframes bazaar-install {
     from {
       transform: scaleX(0);

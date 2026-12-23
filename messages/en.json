@@ -201,6 +201,23 @@
 		"get-aurora": "Get Aurora",
 		"close": "Close"
 	},
+	"KDE-Plasma": {
+		"customize-title": "Make it yours.",
+		"customize-text": "Move the panel, swap the theme, add widgets. Plasma can even match its accent color to your wallpaper.",
+		"krunner-title": "Just start typing.",
+		"krunner-text": "Press Alt+Space to open apps, find files, do quick math or convert units.",
+		"tiling-title": "Windows that fall into place.",
+		"tiling-text": "Press Meta+T to draw your own layout, then hold Shift while dragging a window to snap it in.",
+		"connect-title": "Your phone, connected.",
+		"connect-text": "KDE Connect shares files, notifications and your clipboard between your phone and your PC.",
+		"apps-title": "More than a desktop.",
+		"apps-text": "KDE also makes great apps. Edit videos in Kdenlive, read documents in Okular or explore the night sky in KStars.",
+		"apps-link": "See all KDE apps",
+		"support-title": "Standing on KDE's shoulders.",
+		"support-text": "Plasma is free software, made by a worldwide community. If you enjoy it, consider giving something back.",
+		"support-donate": "Donate to KDE",
+		"support-discover": "Discover Plasma"
+	},
 	"Your-New-Desktop": {
 		"title": "This is your new desktop.",
 		"subtitle": "Power on and feel right at home when using your computer, from the first moment on. No distractions or ads. Develop faster than ever before. Explore the galaxy. Write your next novel.",

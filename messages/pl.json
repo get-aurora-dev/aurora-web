@@ -181,6 +181,23 @@
 		"get-aurora": "Pobierz Aurorę",
 		"close": "Zamknij"
 	},
+	"KDE-Plasma": {
+		"customize-title": "Urządź go po swojemu.",
+		"customize-text": "Przesuń panel, zmień motyw, dodaj widżety. Plasma potrafi nawet dopasować kolor akcentu do Twojej tapety.",
+		"krunner-title": "Po prostu zacznij pisać.",
+		"krunner-text": "Naciśnij Alt+Spacja, aby otwierać aplikacje, znajdować pliki, szybko coś obliczyć lub przeliczyć jednostki.",
+		"tiling-title": "Okna na swoim miejscu.",
+		"tiling-text": "Naciśnij Meta+T, aby stworzyć własny układ, a potem przytrzymaj Shift podczas przeciągania okna, aby je przyciągnąć.",
+		"connect-title": "Twój telefon, połączony.",
+		"connect-text": "KDE Connect udostępnia pliki, powiadomienia i schowek między telefonem a komputerem.",
+		"apps-title": "Więcej niż pulpit.",
+		"apps-text": "KDE tworzy też świetne aplikacje. Montuj filmy w Kdenlive, czytaj dokumenty w Okularze lub odkrywaj nocne niebo w KStars.",
+		"apps-link": "Zobacz wszystkie aplikacje KDE",
+		"support-title": "Na barkach KDE.",
+		"support-text": "Plasma to wolne oprogramowanie tworzone przez społeczność z całego świata. Jeśli Ci się podoba, rozważ wsparcie projektu.",
+		"support-donate": "Wesprzyj KDE",
+		"support-discover": "Odkryj Plasmę"
+	},
 	"Your-New-Desktop": {
 		"title": "To jest Twój nowy pulpit.",
 		"subtitle": "Włącz komputer i poczuj się jak w domu, od pierwszego momentu. Bez rozpraszaczy ani reklam. Twórz szybciej niż kiedykolwiek. Eksploruj Galaktykę. Napisz swoją następną powieść.",
