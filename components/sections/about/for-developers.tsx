@@ -1,147 +1,34 @@
 "use client";
 
-import { BreezeWindow } from "@/components/plasma/breeze-window";
-import { Icon, icons } from "@/components/plasma/icons";
+import { useMotionOff, usePauseOffscreen } from "@/components/motion";
 import { TextLink } from "@/components/sections/about/keeps-working";
-import { cn } from "@/lib/utils";
 import {
-  Box,
-  CodeXml,
-  Container,
-  FileText,
-  FolderSearch,
-  LifeBuoy,
-  MonitorCog,
-} from "lucide-react";
+  MakerTerminal,
+  sceneLength,
+  type Topic,
+} from "@/components/sections/about/maker-terminal";
+import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
-import { type ReactNode, useState } from "react";
+import { type CSSProperties, useRef, useState } from "react";
 
-function Row({
-  icon,
-  title,
-  text,
-}: {
-  icon: ReactNode;
-  title: string;
-  text: string;
-}) {
-  return (
-    <div className="flex items-center gap-4 rounded-lg bg-white/5 p-3 *:[svg]:size-7 *:[svg]:shrink-0 *:[svg]:text-aurora-blue">
-      {icon}
-      <span>
-        <strong className="block">{title}</strong>
-        <span className="text-zinc-400">{text}</span>
-      </span>
-    </div>
-  );
-}
-
-// One real command each (see docs.getaurora.dev), then what you get from it.
-const tabs = [
-  {
-    id: "code",
-    cmd: "ujust devmode",
-    docs: "https://docs.getaurora.dev/dx/aurora-dx-intro",
-    result: [
-      <Row key="1" icon={<CodeXml />} title="VS Code" text="Write your code" />,
-      <Row
-        key="2"
-        icon={<Container />}
-        title="Docker and Podman"
-        text="Run it anywhere"
-      />,
-      <Row
-        key="3"
-        icon={<MonitorCog />}
-        title="Virtual machines"
-        text="A computer in your computer"
-      />,
-    ],
-  },
-  {
-    id: "experiment",
-    cmd: "distrobox create --image ubuntu playground",
-    docs: "https://docs.getaurora.dev/dx/aurora-dx-intro",
-    result: [
-      <Row
-        key="1"
-        icon={<img src="/aurora-logo.svg" alt="" className="size-7 shrink-0" />}
-        title="Your Aurora"
-        text="Stays just the way it is"
-      />,
-      <div
-        key="2"
-        className="rounded-lg border-2 border-dashed border-aurora-lightorange/60 p-1"
-      >
-        <Row
-          icon={<Box />}
-          title="Playground"
-          text="Ubuntu, for trying things"
-        />
-      </div>,
-    ],
-  },
-  {
-    id: "tools",
-    cmd: "brew install fzf bat tlrc",
-    docs: "https://docs.getaurora.dev/guides/software",
-    result: [
-      <Row
-        key="1"
-        icon={<FolderSearch />}
-        title="fzf"
-        text="Find any file in a blink"
-      />,
-      <Row
-        key="2"
-        icon={<FileText />}
-        title="bat"
-        text="Read files in full color"
-      />,
-      <Row
-        key="3"
-        icon={<LifeBuoy />}
-        title="tlrc"
-        text="Help pages that get to the point"
-      />,
-    ],
-  },
-  {
-    id: "ai",
-    cmd: "ramalama run llama3.2",
-    docs: "https://docs.getaurora.dev/guides/local-ai",
-    result: [
-      <p
-        key="1"
-        className="ml-auto w-fit rounded-2xl rounded-br-sm bg-aurora-darkblue px-4 py-2.5"
-      >
-        Why is the sky blue?
-      </p>,
-      <p
-        key="2"
-        className="mr-8 w-fit rounded-2xl rounded-bl-sm bg-white/10 px-4 py-2.5"
-      >
-        Sunlight bounces around in the air, and blue bounces the most. So blue
-        reaches you from everywhere!
-      </p>,
-      <p
-        key="3"
-        className="ml-auto w-fit rounded-2xl rounded-br-sm bg-aurora-darkblue px-4 py-2.5"
-      >
-        And at sunset?
-      </p>,
-    ],
-  },
-] as const;
+const topics: { id: Topic; docs: string }[] = [
+  { id: "code", docs: "https://docs.getaurora.dev/dx/aurora-dx-intro" },
+  { id: "experiment", docs: "https://docs.getaurora.dev/dx/aurora-dx-intro" },
+  { id: "tools", docs: "https://docs.getaurora.dev/guides/software" },
+  { id: "ai", docs: "https://docs.getaurora.dev/guides/local-ai" },
+];
 
 export default function ForDevelopers() {
   const t = useTranslations("Makers");
   const docs = useTranslations("Docs-Community");
-  const [active, setActive] = useState<(typeof tabs)[number]["id"]>(tabs[0].id);
+  const [active, setActive] = useState(0);
+  const [chosen, setChosen] = useState(false);
+  const motionOff = useMotionOff();
+  const ref = useRef<HTMLDivElement>(null);
+  usePauseOffscreen(ref, 0.3);
 
-  // All tabs share one grid cell, so switching never changes the height.
-  const layer = (id: string) =>
-    cn("col-start-1 row-start-1", id !== active && "invisible");
+  // Plays through the topics until the visitor picks one.
+  const playing = !chosen && !motionOff;
 
   return (
     <section className="flex w-full max-w-(--breakpoint-xl) flex-col items-center gap-10 lg:gap-16">
@@ -154,66 +41,58 @@ export default function ForDevelopers() {
         </p>
       </div>
 
-      <div className="grid w-full items-center gap-8 lg:grid-cols-[3fr_2fr] lg:gap-16">
-        <BreezeWindow
-          title="Konsole"
-          icon={<Icon src={icons.kde.konsole} className="size-4" />}
-        >
-          <div
-            role="group"
-            aria-label={t("title")}
-            className="flex border-b border-black/40 bg-[#292c30]"
-          >
-            {tabs.map(({ id }) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={id === active}
-                onClick={() => setActive(id)}
-                className="flex-1 border-t-2 border-transparent px-1 py-3 whitespace-nowrap text-zinc-300 transition-colors hover:bg-white/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-aurora-blue aria-pressed:border-aurora-blue aria-pressed:bg-[#121212] aria-pressed:text-white"
-              >
-                {t(`${id}-tab`)}
-              </button>
-            ))}
-          </div>
-          <div className="grid bg-[#121212] p-4 md:p-6">
-            {tabs.map(({ id, cmd, result }) => (
-              <div key={id} className={cn("space-y-3", layer(id))}>
-                <p className="mb-5 font-mono wrap-anywhere md:text-lg">
-                  <span aria-hidden className="text-[#4db352] select-none">
-                    ❯{" "}
-                  </span>
-                  {cmd}
-                </p>
-                {result.map((item, i) => (
-                  <div
-                    key={item.key}
-                    className={cn(
-                      id === active &&
-                        "motion-safe:animate-in motion-safe:duration-300 motion-safe:fill-mode-both motion-safe:fade-in motion-safe:slide-in-from-bottom-2",
-                    )}
-                    style={{ animationDelay: `${200 + i * 120}ms` }}
-                  >
-                    {item}
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        </BreezeWindow>
+      <div
+        ref={ref}
+        className="grid w-full items-center gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16"
+      >
+        <div className="min-w-0 lg:order-last">
+          <MakerTerminal topic={topics[active].id} />
+        </div>
 
-        <div className="grid" aria-live="polite">
-          {tabs.map(({ id, docs: href }) => (
-            <div key={id} className={layer(id)}>
-              <h3 className="text-3xl font-bold text-balance lg:text-4xl">
-                {t(`${id}-title`)}
-              </h3>
-              <p className="mt-4 text-xl leading-relaxed text-zinc-300">
-                {t(`${id}-text`)}
-              </p>
-              <TextLink href={href}>{docs("read-docs")}</TextLink>
-            </div>
-          ))}
+        <div>
+          <ul className="space-y-7">
+            {topics.map(({ id }, i) => (
+              <li key={id} className="group relative pl-6">
+                <span
+                  aria-hidden
+                  className="absolute inset-y-0 left-0 w-1 bg-white/10 transition-colors group-hover:bg-white/25"
+                >
+                  {i === active && (
+                    <span
+                      className={cn(
+                        "block h-full bg-aurora-blue",
+                        playing && "maker-progress",
+                      )}
+                      style={
+                        { "--for": `${sceneLength(id)}ms` } as CSSProperties
+                      }
+                      onAnimationEnd={() => setActive((i + 1) % topics.length)}
+                    />
+                  )}
+                </span>
+                <h3 className="text-2xl font-bold text-balance">
+                  {/* Stretched over the whole item, so all of it can be clicked. */}
+                  <button
+                    type="button"
+                    aria-pressed={i === active}
+                    onClick={() => {
+                      setActive(i);
+                      setChosen(true);
+                    }}
+                    className="cursor-pointer text-left after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-aurora-blue"
+                  >
+                    {t(`${id}-title`)}
+                  </button>
+                </h3>
+                <p className="mt-1.5 text-lg leading-relaxed text-zinc-300">
+                  {t(`${id}-text`)}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-3 pl-6">
+            <TextLink href={topics[active].docs}>{docs("read-docs")}</TextLink>
+          </div>
         </div>
       </div>
     </section>

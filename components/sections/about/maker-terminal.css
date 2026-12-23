@@ -1,0 +1,56 @@
+/*
+ * The terminal is plain text that shows up line by line. With motion switched
+ * off nothing here applies, so every scene is simply complete.
+ */
+
+html[data-motion="on"] .maker-scene[data-active] .maker-line {
+  animation: maker-appear 1ms var(--at) backwards;
+}
+
+html[data-motion="on"] .maker-scene[data-active] .maker-typed {
+  animation: maker-type var(--for) steps(var(--chars)) var(--at) backwards;
+}
+
+/* On phones a command may wrap, which cannot be typed in one sweep. */
+@media (width < 40rem) {
+  html[data-motion="on"] .maker-scene[data-active] .maker-typed {
+    animation: maker-appear 1ms var(--at) backwards;
+  }
+}
+
+html[data-motion="on"] .maker-scene[data-active] .maker-caret {
+  animation: maker-blink 1.1s steps(1) infinite;
+}
+
+/* Fills up next to the running topic; when it is full, the next one starts. */
+html[data-motion="on"] .maker-progress {
+  transform-origin: top;
+  animation: maker-fill var(--for) linear backwards;
+}
+
+@keyframes maker-appear {
+  from {
+    visibility: hidden;
+  }
+}
+
+@keyframes maker-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes maker-blink {
+  50% {
+    visibility: hidden;
+  }
+}
+
+@keyframes maker-fill {
+  from {
+    transform: scaleY(0);
+  }
+}
