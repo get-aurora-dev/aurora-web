@@ -20,10 +20,14 @@ export function useClock() {
   const [now, setNow] = useState<Date | null>(null)
 
   useEffect(() => {
-    const tick = () => setNow(new Date())
+    const tick = () => {
+      setNow(new Date())
+    }
     tick()
     const id = window.setInterval(tick, 15_000)
-    return () => window.clearInterval(id)
+    return () => {
+      window.clearInterval(id)
+    }
   }, [])
 
   return now

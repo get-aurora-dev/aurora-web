@@ -213,7 +213,7 @@ const scenes = Object.entries(scripts).map(([id, lines]) => {
 
 /** How long a topic stays: its scene, plus time to read the end. */
 export const sceneLength = (topic: Topic) =>
-  scenes.find(({ id }) => id === topic)!.end + 3500;
+  (scenes.find(({ id }) => id === topic)?.end ?? 0) + 3500;
 
 const time = (at: number, length = 0, chars = 1) =>
   ({
@@ -271,8 +271,8 @@ export function MakerTerminal({ topic }: { topic: Topic }) {
               id !== topic && "invisible",
             )}
           >
-            {timed.map(({ line, at }, i) => (
-              <TerminalLine key={i} line={line} at={at} />
+            {timed.map(({ line, at }) => (
+              <TerminalLine key={at} line={line} at={at} />
             ))}
             <p aria-hidden className="maker-line mt-3" style={time(end)}>
               {prompt}

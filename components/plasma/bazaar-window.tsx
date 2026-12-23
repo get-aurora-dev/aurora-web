@@ -36,7 +36,7 @@ const curated = [
   },
 ]
 const popular = apps.toSorted((a, b) => b.downloads - a.downloads).slice(0, 12)
-const featured = apps.find((app) => app.id === "org.kde.kdenlive")!
+const featured = apps.find((app) => app.id === "org.kde.kdenlive") ?? apps[0]
 
 const tabs = [
   { name: "Curated", icon: Star },
@@ -111,8 +111,9 @@ export function BazaarWindow() {
       setInstalled((ids) => [...ids, id])
     }, INSTALL_MS)
   }
-  const uninstall = (id: string) =>
+  const uninstall = (id: string) => {
     setInstalled((ids) => ids.filter((other) => other !== id))
+  }
 
   const tiles = (list: App[]) => (
     <div className="grid gap-2.5 @lg:grid-cols-2 @4xl:grid-cols-3">
@@ -120,7 +121,9 @@ export function BazaarWindow() {
         <button
           key={app.id}
           type="button"
-          onClick={() => setOpen(app)}
+          onClick={() => {
+            setOpen(app)
+          }}
           className={cn(
             card,
             clickable,
@@ -167,7 +170,9 @@ export function BazaarWindow() {
         <button
           type="button"
           aria-label={`Uninstall ${app.name}`}
-          onClick={() => uninstall(app.id)}
+          onClick={() => {
+            uninstall(app.id)
+          }}
           className={cn(clickable, "rounded-full p-2")}
         >
           <Trash2 className="size-4" />
@@ -205,7 +210,9 @@ export function BazaarWindow() {
       <>
         <button
           type="button"
-          onClick={() => setOpen(featured)}
+          onClick={() => {
+            setOpen(featured)
+          }}
           className="grid h-52 w-full grid-cols-[2fr_3fr] items-center gap-6 overflow-hidden rounded-xl bg-[#315c7f] pl-6 text-center focus-visible:outline-2 focus-visible:outline-[#3584e4]"
         >
           <span>
@@ -255,7 +262,9 @@ export function BazaarWindow() {
           <Search className="size-4 shrink-0" />
           <input
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value)
+            }}
             placeholder="Search apps"
             aria-label="Search apps"
             className="w-full min-w-0 bg-transparent text-base outline-none placeholder:text-white/55"
@@ -277,8 +286,12 @@ export function BazaarWindow() {
     <div
       role="group"
       aria-label="Bazaar"
-      onClick={() => setScrolls(true)}
-      onFocus={() => setScrolls(true)}
+      onClick={() => {
+        setScrolls(true)
+      }}
+      onFocus={() => {
+        setScrolls(true)
+      }}
       className="breeze-shadow @container h-full w-full overflow-hidden rounded-2xl bg-[#222226] text-[15px] leading-snug text-white"
     >
       <div className="relative flex h-full flex-col">
@@ -293,7 +306,9 @@ export function BazaarWindow() {
             <button
               type="button"
               aria-label="Back"
-              onClick={() => setOpen(null)}
+              onClick={() => {
+                setOpen(null)
+              }}
               className={cn(clickable, "rounded-lg p-2")}
             >
               <ChevronLeft className="size-5" />
@@ -350,7 +365,9 @@ export function BazaarWindow() {
                 key={name}
                 type="button"
                 aria-pressed={name === tab}
-                onClick={() => setTab(name)}
+                onClick={() => {
+                  setTab(name)
+                }}
                 className={cn(
                   clickable,
                   "relative flex flex-col items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold aria-pressed:bg-white/10 @lg:flex-row @lg:gap-2 @lg:text-sm"
@@ -395,7 +412,9 @@ export function BazaarWindow() {
                   ) : installed.includes(open.id) ? (
                     <button
                       type="button"
-                      onClick={() => uninstall(open.id)}
+                      onClick={() => {
+                        uninstall(open.id)
+                      }}
                       className="w-full rounded-full bg-white/10 py-2.5 transition-colors hover:bg-white/15"
                     >
                       Uninstall
@@ -403,7 +422,9 @@ export function BazaarWindow() {
                   ) : (
                     <button
                       type="button"
-                      onClick={() => install(open.id)}
+                      onClick={() => {
+                        install(open.id)
+                      }}
                       className="w-full rounded-full bg-[#3584e4] py-2.5 transition-colors hover:bg-[#4a90e6]"
                     >
                       Install

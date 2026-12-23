@@ -66,7 +66,9 @@ export default function ForDevelopers() {
                       style={
                         { "--for": `${sceneLength(id)}ms` } as CSSProperties
                       }
-                      onAnimationEnd={() => setActive((i + 1) % topics.length)}
+                      onAnimationEnd={() => {
+                        setActive((i + 1) % topics.length);
+                      }}
                     />
                   )}
                 </span>

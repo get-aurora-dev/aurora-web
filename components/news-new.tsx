@@ -24,7 +24,7 @@ async function getRecentPosts(): Promise<Post[]> {
   return [...feed.querySelectorAll("item")]
     .map((item) => {
       const text = (tag: string) =>
-        item.querySelector(tag)?.textContent?.trim() ?? "";
+        item.querySelector(tag)?.textContent.trim() ?? "";
       const title = text("title");
       const description = text("description").replace(/<[^>]*>/g, "");
       return {
@@ -37,7 +37,7 @@ async function getRecentPosts(): Promise<Post[]> {
         published: new Date(text("pubDate")),
         // RSS writes authors as "mail@example.org (Name)".
         authors: [...item.querySelectorAll("author")]
-          .map(({ textContent }) => textContent?.match(/\((.+)\)/)?.[1])
+          .map(({ textContent }) => textContent.match(/\((.+)\)/)?.[1])
           .filter(Boolean)
           .join(", "),
       };
@@ -95,7 +95,9 @@ export default function NewsFromBlog({
   const [posts, setPosts] = useState<Post[] | "failed">();
 
   useEffect(() => {
-    getRecentPosts().then(setPosts, () => setPosts("failed"));
+    getRecentPosts().then(setPosts, () => {
+      setPosts("failed");
+    });
   }, []);
 
   return (

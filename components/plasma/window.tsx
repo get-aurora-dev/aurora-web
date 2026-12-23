@@ -59,7 +59,8 @@ export function PlasmaWindow({
     const el = ref.current
     if (!el || maximized || e.button !== 0) return
     if (!target.closest("[data-titlebar]") || target.closest("button")) return
-    const area = el.offsetParent!.getBoundingClientRect()
+    const area = el.offsetParent?.getBoundingClientRect()
+    if (!area) return
     const win = el.getBoundingClientRect()
     // Every position that keeps the titlebar on screen.
     const left = position.x + area.left - win.right + GRIP
@@ -133,8 +134,9 @@ export function Titlebar({
   icon: string
   children: ReactNode
 }) {
-  const { maximized, onMinimize, onMaximize, onClose } =
-    useContext(WindowContext)!
+  const state = useContext(WindowContext)
+  if (!state) return null
+  const { maximized, onMinimize, onMaximize, onClose } = state
 
   return (
     <div

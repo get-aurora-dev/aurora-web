@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState, type RefObject } from "react"
+import { useRef, useState, type ReactNode, type RefObject } from "react"
 
 import { useAutoFocus } from "./hooks"
 import { useDismiss } from "./hooks"
@@ -89,7 +89,8 @@ const apps: App[] = [
   { name: "System Settings", icon: kde.settings, categories: ["System"] },
 ]
 
-const byName = (name: string) => apps.find((a) => a.name === name)!
+const byName = (name: string) => apps.filter((app) => app.name === name)
+
 // Aurora's defaults, from its kicker-extra-favoritesrc.
 const favorites = [
   "Firefox",
@@ -98,7 +99,7 @@ const favorites = [
   "Kate",
   "Konsole",
   "Bazaar",
-].map(byName)
+].flatMap(byName)
 
 const placesList = [
   { name: "Home", icon: folders.home, path: "/var/home/friend" },
@@ -129,10 +130,18 @@ type PlaceSection = "Computer" | "History" | "Frequently Used"
 
 function AppRow({ app, onLaunch }: { app: App; onLaunch: (app: App) => void }) {
   return (
-    <button className="kickoff-row" onClick={() => onLaunch(app)}>
+    <button
+      type="button"
+      className="kickoff-row"
+      onClick={() => {
+        onLaunch(app)
+      }}
+    >
       <Icon src={app.icon} className="size-8 object-contain" />
       <span className="flex-1 truncate">{app.name}</span>
-      {app.isNew ? <span className="kickoff-new" aria-label="New" /> : null}
+      {app.isNew ? (
+        <span className="kickoff-new" role="img" aria-label="New" />
+      ) : null}
     </button>
   )
 }
@@ -179,6 +188,7 @@ export function Kickoff({
     isNew = false
   ) => (
     <button
+      type="button"
       key={label}
       className="kickoff-side"
       aria-current={active}
@@ -187,11 +197,13 @@ export function Kickoff({
     >
       <Icon src={icon} className="size-[18px]" />
       <span className="flex-1 truncate">{label}</span>
-      {isNew ? <span className="kickoff-new" aria-label="New" /> : null}
+      {isNew ? (
+        <span className="kickoff-new" role="img" aria-label="New" />
+      ) : null}
     </button>
   )
 
-  let content
+  let content: ReactNode
   if (q) {
     content = results.length ? (
       results.map((app) => (
@@ -205,6 +217,7 @@ export function Kickoff({
       place === "Computer" ? (
         placesList.map((p) => (
           <button
+            type="button"
             key={p.name}
             className="kickoff-row"
             onClick={() => {
@@ -222,18 +235,21 @@ export function Kickoff({
       ) : place === "History" ? (
         <p className="kickoff-empty">No recent files</p>
       ) : (
-        ["Firefox", "Konsole", "Dolphin"].map((name) => (
-          <AppRow key={name} app={byName(name)} onLaunch={launch} />
-        ))
+        ["Firefox", "Konsole", "Dolphin"]
+          .flatMap(byName)
+          .map((app) => <AppRow key={app.name} app={app} onLaunch={launch} />)
       )
   } else if (section === "Favorites") {
     content = (
       <div className="kickoff-grid">
         {favorites.map((app) => (
           <button
+            type="button"
             key={app.name}
             className="kickoff-tile"
-            onClick={() => launch(app)}
+            onClick={() => {
+              launch(app)
+            }}
           >
             <Icon src={app.icon} className="size-11 object-contain" />
             <span>{app.name}</span>
@@ -266,7 +282,9 @@ export function Kickoff({
           <input
             ref={searchRef}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value)
+            }}
             placeholder="Search..."
             aria-label="Search"
           />
@@ -275,10 +293,13 @@ export function Kickoff({
           <Icon src={kde.popup.configure} className="size-[22px]" />
         </span>
         <button
+          type="button"
           className="plasma-icon-btn"
           aria-label="Keep open"
           aria-pressed={pinned}
-          onClick={() => setPinned((p) => !p)}
+          onClick={() => {
+            setPinned((p) => !p)
+          }}
         >
           <Icon src={kde.popup.pin} className="size-[22px]" />
         </button>
@@ -292,13 +313,17 @@ export function Kickoff({
                 "Favorites",
                 k.favorites,
                 section === "Favorites",
-                () => setSection("Favorites")
+                () => {
+                  setSection("Favorites")
+                }
               )}
               {sidebarItem(
                 "All Applications",
                 k.all,
                 section === "All Applications",
-                () => setSection("All Applications")
+                () => {
+                  setSection("All Applications")
+                }
               )}
               <hr className="kickoff__rule" />
               {categories.map(([name, icon]) =>
@@ -306,7 +331,9 @@ export function Kickoff({
                   name,
                   icon,
                   section === name,
-                  () => setSection(name),
+                  () => {
+                    setSection(name)
+                  },
                   apps.some((a) => a.isNew && a.categories.includes(name))
                 )
               )}
@@ -319,7 +346,9 @@ export function Kickoff({
                 ["Frequently Used", k.frequent],
               ] as [PlaceSection, string][]
             ).map(([name, icon]) =>
-              sidebarItem(name, icon, place === name, () => setPlace(name))
+              sidebarItem(name, icon, place === name, () => {
+                setPlace(name)
+              })
             )
           )}
         </nav>
@@ -329,36 +358,42 @@ export function Kickoff({
       <div className="kickoff__footer">
         <div className="kickoff__tabs" role="tablist">
           <button
+            type="button"
             role="tab"
             aria-selected={tab === "applications"}
-            onClick={() => setTab("applications")}
+            onClick={() => {
+              setTab("applications")
+            }}
           >
             <Icon src={k.all} className="size-[18px]" />
             Applications
           </button>
           <button
+            type="button"
             role="tab"
             aria-selected={tab === "places"}
-            onClick={() => setTab("places")}
+            onClick={() => {
+              setTab("places")
+            }}
           >
             <Icon src={k.places} className="size-[18px]" />
             Places
           </button>
         </div>
         <div className="kickoff__power">
-          <button className="plasma-flat-btn" onClick={onClose}>
+          <button type="button" className="plasma-flat-btn" onClick={onClose}>
             <Icon src={k.sleep} className="size-[18px]" />
             Sleep
           </button>
-          <button className="plasma-flat-btn" onClick={onClose}>
+          <button type="button" className="plasma-flat-btn" onClick={onClose}>
             <Icon src={kde.reboot} className="size-[18px]" />
             Restart
           </button>
-          <button className="plasma-flat-btn" onClick={onClose}>
+          <button type="button" className="plasma-flat-btn" onClick={onClose}>
             <Icon src={k.shutdown} className="size-[18px]" />
             Shut Down
           </button>
-          <button className="plasma-flat-btn" onClick={onClose}>
+          <button type="button" className="plasma-flat-btn" onClick={onClose}>
             <Icon src={k.session} className="size-[18px]" />
             Session
             <Icon src={kde.popup.expand} className="size-3.5" />

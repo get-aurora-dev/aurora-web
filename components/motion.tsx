@@ -23,11 +23,15 @@ export function useAnimating(ref: RefObject<HTMLElement | null>, amount = 0) {
   useEffect(() => {
     if (!ref.current) return;
     const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+      },
       { threshold: amount },
     );
     observer.observe(ref.current);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+    };
   }, [ref, amount]);
 
   return !useMotionOff() && inView;
@@ -52,7 +56,9 @@ export function useStep(
     const id = setInterval(() => {
       if (!document.hidden) setStep((step + 1) % count);
     }, wait);
-    return () => clearInterval(id);
+    return () => {
+      clearInterval(id);
+    };
   }, [animating, count, ms, step]);
 
   // Switched off, every scene rests on its first, complete picture.
@@ -72,7 +78,9 @@ export function usePauseOffscreen(
       { threshold: amount },
     );
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+    };
   }, [ref, amount]);
 }
 
@@ -101,7 +109,9 @@ export function WhenNear({
       { rootMargin: "400px" },
     );
     observer.observe(ref.current);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+    };
   }, []);
 
   return (
@@ -130,7 +140,9 @@ export function RiseIn({
       observer.disconnect();
     });
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+    };
   }, []);
 
   return (

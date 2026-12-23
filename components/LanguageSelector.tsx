@@ -24,11 +24,11 @@ export default function LanguageSelector() {
         aria-label={t("select")}
         value={locale}
         disabled={isPending}
-        onChange={({ target }) =>
+        onChange={({ target }) => {
           startTransition(() => {
             router.replace({ pathname }, { locale: target.value as Locale });
-          })
-        }
+          });
+        }}
         className="field-sizing-content cursor-pointer appearance-none rounded-md bg-transparent py-2.5 pr-9 pl-9.5 scheme-dark"
       >
         {languages.map(({ code, nativeName }) => (

@@ -41,10 +41,9 @@ export function PlasmaDesktop() {
       </div>
 
       <p className="text-center text-lg text-zinc-300">{t("hint")}</p>
-      <div
-        role="group"
+      <fieldset
         aria-label={t("wallpaper")}
-        className="flex flex-wrap justify-center gap-3"
+        className="flex min-w-0 flex-wrap justify-center gap-3"
       >
         {wallpapers.map((w) => (
           <button
@@ -53,7 +52,9 @@ export function PlasmaDesktop() {
             aria-label={w.title}
             aria-pressed={w === wallpaper}
             title={w.title}
-            onClick={() => setWallpaper(w)}
+            onClick={() => {
+              setWallpaper(w)
+            }}
             className="overflow-hidden rounded-lg border-2 border-white/15 transition-colors hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-pressed:border-aurora-blue"
           >
             <img
@@ -64,7 +65,7 @@ export function PlasmaDesktop() {
             />
           </button>
         ))}
-      </div>
+      </fieldset>
     </div>
   )
 }

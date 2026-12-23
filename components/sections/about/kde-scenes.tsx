@@ -139,6 +139,7 @@ function MiniPanel({ look, active }: { look: Look; active: boolean }) {
 function Folder() {
   return (
     <svg
+      aria-hidden
       viewBox="0 0 64 64"
       className={cn("w-7 text-(--accent-color)", repaint)}
     >
@@ -236,7 +237,11 @@ function MiniDolphin() {
 /** Plasma's Analog Clock widget, showing the same time as the panel. */
 function MiniClock() {
   return (
-    <svg viewBox="0 0 100 100" className="size-14 drop-shadow-lg md:size-20">
+    <svg
+      aria-hidden
+      viewBox="0 0 100 100"
+      className="size-14 drop-shadow-lg md:size-20"
+    >
       <circle
         cx="50"
         cy="50"

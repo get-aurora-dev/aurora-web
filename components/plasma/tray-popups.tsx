@@ -50,7 +50,8 @@ function PlasmaPopup({
       const anchor = anchorRef.current
       const el = ref.current
       if (!anchor || !el) return
-      const screen = el.offsetParent!.getBoundingClientRect()
+      const screen = el.offsetParent?.getBoundingClientRect()
+      if (!screen) return
       const a = anchor.getBoundingClientRect()
       const right = a.left - screen.left + a.width / 2 + 70
       const left = Math.min(
@@ -61,7 +62,9 @@ function PlasmaPopup({
     }
     place()
     window.addEventListener("resize", place)
-    return () => window.removeEventListener("resize", place)
+    return () => {
+      window.removeEventListener("resize", place)
+    }
   }, [anchorRef])
 
   useDismiss(ref, onClose, { anchorRef, outsideClick: !pinned })
@@ -71,6 +74,7 @@ function PlasmaPopup({
       <div className="plasma-popup__heading">
         <div className="plasma-popup__titlebar">
           <button
+            type="button"
             className="plasma-icon-btn"
             aria-label="Back"
             onClick={onClose}
@@ -87,10 +91,13 @@ function PlasmaPopup({
             <Icon src={popup.configure} className="size-[22px]" />
           </span>
           <button
+            type="button"
             className="plasma-icon-btn"
             aria-label="Keep open"
             aria-pressed={pinned}
-            onClick={() => setPinned((p) => !p)}
+            onClick={() => {
+              setPinned((p) => !p)
+            }}
           >
             <Icon src={popup.pin} className="size-[22px]" />
           </button>
@@ -113,11 +120,14 @@ function Switch({
 }) {
   return (
     <button
+      type="button"
       className="plasma-switch"
       role="switch"
       aria-checked={checked}
       aria-label={label}
-      onClick={() => onChange(!checked)}
+      onClick={() => {
+        onChange(!checked)
+      }}
     />
   )
 }
@@ -149,7 +159,9 @@ export function PowerPopup(props: PopupProps) {
             max={2}
             step={1}
             value={profile}
-            onChange={(e) => setProfile(Number(e.target.value))}
+            onChange={(e) => {
+              setProfile(Number(e.target.value))
+            }}
             aria-label="Power profile"
             aria-valuetext={profiles[profile]}
             style={{ "--fill": `${profile * 50}%` } as React.CSSProperties}
@@ -210,8 +222,11 @@ export function PowerPopup(props: PopupProps) {
                 Firefox is blocking sleep. (Playing audio)
               </span>
               <button
+                type="button"
                 className="plasma-button"
-                onClick={() => setFirefoxBlocks(false)}
+                onClick={() => {
+                  setFirefoxBlocks(false)
+                }}
               >
                 <X className="size-[18px] text-[#da4453]" strokeWidth={1.5} />
                 Unblock
@@ -274,8 +289,12 @@ const rate = (bytes: number) =>
 function useTraffic() {
   const [tick, setTick] = useState(0)
   useEffect(() => {
-    const id = window.setInterval(() => setTick((t) => t + 1), 1000)
-    return () => window.clearInterval(id)
+    const id = window.setInterval(() => {
+      setTick((t) => t + 1)
+    }, 1000)
+    return () => {
+      window.clearInterval(id)
+    }
   }, [])
   const wave = (seed: number) =>
     Math.round(
@@ -303,7 +322,7 @@ function NetworkRow({
         <div className="truncate">{network.name}</div>
         <div className="plasma-dim truncate text-[12.5px]">{detail}</div>
       </div>
-      <button className="plasma-flat-btn" onClick={onToggle}>
+      <button type="button" className="plasma-flat-btn" onClick={onToggle}>
         <Icon
           src={network.connected ? net.disconnect : net.connect}
           className="size-[22px]"
@@ -337,7 +356,7 @@ export function NetworkPopup(props: PopupProps) {
   const connected = visible.filter((n) => n.connected)
   const available = visible.filter((n) => !n.connected)
 
-  const toggle = (name: string) =>
+  const toggle = (name: string) => {
     setNetworks((list) =>
       list.map((n) =>
         n.name === name
@@ -345,6 +364,7 @@ export function NetworkPopup(props: PopupProps) {
           : n
       )
     )
+  }
 
   const toolbar = (
     <div className="net-toolbar">
@@ -369,7 +389,9 @@ export function NetworkPopup(props: PopupProps) {
         <input
           ref={searchRef}
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => {
+            setQuery(e.target.value)
+          }}
           placeholder="Search..."
           aria-label="Search networks"
         />
@@ -393,7 +415,9 @@ export function NetworkPopup(props: PopupProps) {
               key={n.name}
               network={n}
               detail={traffic(n, wiredUp)}
-              onToggle={() => toggle(n.name)}
+              onToggle={() => {
+                toggle(n.name)
+              }}
             />
           ))}
         </>
@@ -406,7 +430,9 @@ export function NetworkPopup(props: PopupProps) {
               key={n.name}
               network={n}
               detail={n.note}
-              onToggle={() => toggle(n.name)}
+              onToggle={() => {
+                toggle(n.name)
+              }}
             />
           ))}
         </>

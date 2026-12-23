@@ -35,7 +35,7 @@ export default function Glorp() {
         aria-label="Linux being sucked up by an alien ship"
         className="glorp__scene"
       >
-        <svg viewBox="0 0 900 900" className="glorp__ship">
+        <svg aria-hidden viewBox="0 0 900 900" className="glorp__ship">
           <defs>
             {/* Runs square to the beam's slanted end, so all of it fades out. */}
             <linearGradient

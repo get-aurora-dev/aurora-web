@@ -70,7 +70,9 @@ export function DolphinWindow<W extends Wallpaper>({
           type="button"
           aria-label="Back"
           disabled={index === 0}
-          onClick={() => setIndex(index - 1)}
+          onClick={() => {
+            setIndex(index - 1)
+          }}
           className={arrow}
         >
           <Icon src={actions.back} className="size-[22px]" />
@@ -79,7 +81,9 @@ export function DolphinWindow<W extends Wallpaper>({
           type="button"
           aria-label="Forward"
           disabled={index === history.length - 1}
-          onClick={() => setIndex(index + 1)}
+          onClick={() => {
+            setIndex(index + 1)
+          }}
           className={arrow}
         >
           <Icon src={actions.forward} className="size-[22px]" />
@@ -94,7 +98,9 @@ export function DolphinWindow<W extends Wallpaper>({
             <>
               <button
                 type="button"
-                onClick={() => go("Home")}
+                onClick={() => {
+                  go("Home")
+                }}
                 className="rounded-sm px-1 hover:bg-white/10"
               >
                 Home
@@ -124,7 +130,9 @@ export function DolphinWindow<W extends Wallpaper>({
               type="button"
               aria-label={name}
               aria-current={name === folder}
-              onClick={() => go(name)}
+              onClick={() => {
+                go(name)
+              }}
               className="mb-0.5 flex h-8 w-full items-center gap-2 rounded-[5px] px-1.5 text-left hover:bg-white/10 aria-[current=true]:bg-(--plasma-accent)"
             >
               <Icon src={icon} className="size-4 shrink-0" />
@@ -148,7 +156,9 @@ export function DolphinWindow<W extends Wallpaper>({
                     <button
                       key={name}
                       type="button"
-                      onClick={() => go(name)}
+                      onClick={() => {
+                        go(name)
+                      }}
                       className={item}
                     >
                       <Icon src={icon} className="size-16" />
@@ -159,7 +169,9 @@ export function DolphinWindow<W extends Wallpaper>({
                     <button
                       key={wallpaper.id}
                       type="button"
-                      onClick={() => onWallpaper(wallpaper)}
+                      onClick={() => {
+                        onWallpaper(wallpaper)
+                      }}
                       className={item}
                     >
                       <img

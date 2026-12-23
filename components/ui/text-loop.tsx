@@ -22,7 +22,9 @@ export function TextLoop({
     const id = setInterval(() => {
       if (!document.hidden) setIndex((i) => (i + 1) % items.length);
     }, 2000);
-    return () => clearInterval(id);
+    return () => {
+      clearInterval(id);
+    };
   }, [animating, items.length]);
 
   return (

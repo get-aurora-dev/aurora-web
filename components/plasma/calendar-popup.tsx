@@ -35,12 +35,13 @@ export function CalendarPopup({
   const month = shown.getMonth()
   const decade = year - (year % 10)
 
-  const step = (by: number) =>
+  const step = (by: number) => {
     setShown(
       view === "Days"
         ? new Date(year, month + by, 1)
         : new Date(year + by * (view === "Months" ? 1 : 10), month, 1)
     )
+  }
 
   const title = {
     Days: format(shown, {
@@ -104,7 +105,9 @@ export function CalendarPopup({
                 className="plasma-icon-btn"
                 aria-label="Keep open"
                 aria-pressed={pinned}
-                onClick={() => setPinned(!pinned)}
+                onClick={() => {
+                  setPinned(!pinned)
+                }}
               >
                 <Icon src={icons.kde.popup.pin} className="size-[22px]" />
               </button>
@@ -115,7 +118,9 @@ export function CalendarPopup({
                   key={name}
                   type="button"
                   aria-pressed={name === view}
-                  onClick={() => setView(name)}
+                  onClick={() => {
+                    setView(name)
+                  }}
                   className="flex-1 border-b-3 border-transparent py-1.5 hover:bg-white/5 aria-pressed:border-(--plasma-accent)"
                 >
                   {name}
@@ -124,7 +129,9 @@ export function CalendarPopup({
               <button
                 type="button"
                 aria-label="Previous"
-                onClick={() => step(-1)}
+                onClick={() => {
+                  step(-1)
+                }}
                 className="px-1 hover:bg-white/5"
               >
                 <Icon src={icons.kde.actions.back} className="size-[22px]" />
@@ -143,7 +150,9 @@ export function CalendarPopup({
               <button
                 type="button"
                 aria-label="Next"
-                onClick={() => step(1)}
+                onClick={() => {
+                  step(1)
+                }}
                 className="px-1 hover:bg-white/5"
               >
                 <Icon src={icons.kde.actions.forward} className="size-[22px]" />
@@ -167,7 +176,9 @@ export function CalendarPopup({
                   type="button"
                   aria-label={format(day, { month: "long", day: "numeric" })}
                   aria-pressed={day.toDateString() === selected.toDateString()}
-                  onClick={() => setSelected(day)}
+                  onClick={() => {
+                    setSelected(day)
+                  }}
                   className={cn(
                     cell,
                     day.getMonth() !== month && "text-white/35",

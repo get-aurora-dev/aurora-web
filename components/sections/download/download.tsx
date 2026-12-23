@@ -54,12 +54,16 @@ export default function DownloadAurora({
             <div className="grid gap-4 md:grid-cols-2">
               <GPUCard
                 selected={primaryGPU === "mesa"}
-                onClick={() => setPrimaryGPU("mesa")}
+                onClick={() => {
+                  setPrimaryGPU("mesa");
+                }}
                 title={t("intel-amd")}
               />
               <GPUCard
                 selected={primaryGPU === "nvidia"}
-                onClick={() => setPrimaryGPU("nvidia")}
+                onClick={() => {
+                  setPrimaryGPU("nvidia");
+                }}
                 title={t("nvidia")}
               />
             </div>

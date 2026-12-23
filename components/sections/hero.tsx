@@ -16,7 +16,7 @@ const LOGO_DEFAULT = "/aurora-text-logo.svg";
 const LOGO_PRIDE = "/pride-aurora.svg";
 const LOGO_TRANS = "/aurora-trans.svg";
 const LOGO_ROTATION = [LOGO_DEFAULT, LOGO_PRIDE, LOGO_TRANS] as const;
-const SECRET = "aurora";
+const LOGO_WORD = "aurora";
 type HeroLogo = (typeof LOGO_ROTATION)[number];
 
 type HeroButtonTheme = {
@@ -98,8 +98,8 @@ export default function Hero({
 		let typed = "";
 		const onKeyDown = ({ key, target }: KeyboardEvent) => {
 			if (target instanceof HTMLInputElement || key.length !== 1) return;
-			typed = (typed + key.toLowerCase()).slice(-SECRET.length);
-			if (typed !== SECRET) return;
+			typed = (typed + key.toLowerCase()).slice(-LOGO_WORD.length);
+			if (typed !== LOGO_WORD) return;
 			typed = "";
 			setManualLogo((current) => {
 				const index = LOGO_ROTATION.indexOf(current ?? seasonalLogo);
@@ -107,7 +107,9 @@ export default function Hero({
 			});
 		};
 		document.addEventListener("keydown", onKeyDown);
-		return () => document.removeEventListener("keydown", onKeyDown);
+		return () => {
+			document.removeEventListener("keydown", onKeyDown);
+		};
 	}, [seasonalLogo]);
 
 	return (
@@ -200,7 +202,9 @@ export default function Hero({
 					<HeroButton
 						activeLogo={activeLogo}
 						gradient="docsGradient"
-						onClick={() => router.push("https://docs.getaurora.dev")}
+						onClick={() => {
+							router.push("https://docs.getaurora.dev");
+						}}
 					>
 						{t("go-to-docs")}
 						<ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

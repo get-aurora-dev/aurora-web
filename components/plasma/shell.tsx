@@ -39,6 +39,7 @@ function DemoNotification({
       <div className="flex items-center justify-between gap-2">
         <strong>{app}</strong>
         <button
+          type="button"
           className="plasma-icon-btn"
           aria-label={t("close")}
           onClick={onClose}
@@ -75,8 +76,12 @@ export function PlasmaShell({
   const [place, setPlace] = useState({ folder: "Home", visit: 0 })
   const [popup, setPopup] = useState<PanelPopup>(null)
   const [missingApp, setMissingApp] = useState<string | null>(null)
-  const closePopup = useCallback(() => setPopup(null), [])
-  const closeNotification = useCallback(() => setMissingApp(null), [])
+  const closePopup = useCallback(() => {
+    setPopup(null)
+  }, [])
+  const closeNotification = useCallback(() => {
+    setMissingApp(null)
+  }, [])
 
   const visible = stack.filter((app) => !minimized.includes(app))
   const active = peek ? undefined : visible.at(-1)
@@ -88,12 +93,14 @@ export function PlasmaShell({
     setMinimized(without(app))
     if (stack.at(-1) !== app) setStack([...without(app)(stack), app])
   }
-  const minimize = (app: AppWindow) =>
+  const minimize = (app: AppWindow) => {
     setMinimized([...without(app)(minimized), app])
-  const toggleMaximized = (app: AppWindow) =>
+  }
+  const toggleMaximized = (app: AppWindow) => {
     setMaximized(
       maximized.includes(app) ? without(app)(maximized) : [...maximized, app]
     )
+  }
   const close = (app: AppWindow) => {
     setStack(without(app))
     setMinimized(without(app))
@@ -102,14 +109,18 @@ export function PlasmaShell({
 
   const launch = (name: string, folder?: string) => {
     const found = appWindows.find(({ app }) => app === name)
-    if (!found) return setMissingApp(name)
+    if (!found) {
+      setMissingApp(name)
+      return
+    }
     if (name === "Dolphin" && (folder || !stack.includes("Dolphin")))
       setPlace({ folder: folder ?? "Home", visit: place.visit + 1 })
     raise(found.app)
   }
   // Like Plasma's task manager: start it, bring it forward or minimize it.
-  const onTask = (name: string) =>
+  const onTask = (name: string) => {
     name === active ? minimize(active) : launch(name)
+  }
 
   const content = {
     Dolphin: (
@@ -120,7 +131,13 @@ export function PlasmaShell({
         onWallpaper={onWallpaper}
       />
     ),
-    Konsole: <KonsoleWindow onClose={() => close("Konsole")} />,
+    Konsole: (
+      <KonsoleWindow
+        onClose={() => {
+          close("Konsole")
+        }}
+      />
+    ),
     Bazaar: <BazaarWindow />,
   }
 
@@ -141,10 +158,18 @@ export function PlasmaShell({
                 active={app === active}
                 minimized={minimized.includes(app)}
                 maximized={maximized.includes(app)}
-                onFocus={() => raise(app)}
-                onMinimize={() => minimize(app)}
-                onMaximize={() => toggleMaximized(app)}
-                onClose={() => close(app)}
+                onFocus={() => {
+                  raise(app)
+                }}
+                onMinimize={() => {
+                  minimize(app)
+                }}
+                onMaximize={() => {
+                  toggleMaximized(app)
+                }}
+                onClose={() => {
+                  close(app)
+                }}
               >
                 {content[app]}
               </PlasmaWindow>
@@ -175,9 +200,13 @@ export function PlasmaShell({
           running={stack}
           active={active}
           onTask={onTask}
-          onPeek={() => setPeek(!peek)}
+          onPeek={() => {
+            setPeek(!peek)
+          }}
           popup={popup}
-          onPopup={(p) => setPopup((open) => (open === p ? null : p))}
+          onPopup={(p) => {
+            setPopup((open) => (open === p ? null : p))
+          }}
           launcherRef={launcherRef}
           networkRef={networkRef}
           batteryRef={batteryRef}

@@ -227,7 +227,9 @@ export function KonsoleWindow({ onClose }: { onClose: () => void }) {
     if (!screen) return
     const observer = new ResizeObserver(measure)
     observer.observe(screen)
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+    }
   }, [measure])
 
   const submit = () => {
@@ -235,7 +237,10 @@ export function KonsoleWindow({ onClose }: { onClose: () => void }) {
     const out = run(cmd)
     setValue("")
     recallRef.current = -1
-    if (out && typeof out === "object" && "exit" in out) return onClose()
+    if (out && typeof out === "object" && "exit" in out) {
+      onClose()
+      return
+    }
     if (out && typeof out === "object" && "clear" in out) {
       setMotd(false)
       setEntries([])
@@ -248,7 +253,10 @@ export function KonsoleWindow({ onClose }: { onClose: () => void }) {
   }
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") return submit()
+    if (e.key === "Enter") {
+      submit()
+      return
+    }
     if (e.key === "l" && e.ctrlKey) {
       e.preventDefault()
       setMotd(false)
@@ -327,7 +335,9 @@ export function KonsoleWindow({ onClose }: { onClose: () => void }) {
               ref={inputRef}
               className="konsole__input"
               value={value}
-              onChange={(e) => setValue(e.target.value)}
+              onChange={(e) => {
+                setValue(e.target.value)
+              }}
               onKeyDown={onKeyDown}
               aria-label="Terminal input"
               autoComplete="off"

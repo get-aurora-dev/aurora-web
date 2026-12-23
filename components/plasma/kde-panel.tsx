@@ -57,19 +57,23 @@ export function KdePanel({
     : "9/29/26"
 
   return (
-    <div className="kde-panel" aria-label="KDE Plasma panel">
+    <div className="kde-panel">
       <div className="kde-panel__left">
         <button
+          type="button"
           ref={launcherRef}
           className="kde-btn kde-btn--launcher"
           aria-label="Application launcher"
           aria-expanded={popup === "kickoff"}
-          onClick={() => onPopup("kickoff")}
+          onClick={() => {
+            onPopup("kickoff")
+          }}
         >
           <Icon src={kde.launcher} className="size-7" />
         </button>
         {pinned.map(([name, icon]) => (
           <button
+            type="button"
             key={name}
             className={cn(
               "kde-btn",
@@ -78,7 +82,9 @@ export function KdePanel({
             )}
             aria-label={name}
             aria-pressed={name === active}
-            onClick={() => onTask(name)}
+            onClick={() => {
+              onTask(name)
+            }}
           >
             <Icon src={icon} className="size-7" />
           </button>
@@ -91,36 +97,46 @@ export function KdePanel({
             <Icon key={src} src={src} className="size-[22px]" />
           ))}
           <button
+            type="button"
             ref={networkRef}
             className="kde-tray-btn"
             aria-label="Networks"
             aria-expanded={popup === "network"}
-            onClick={() => onPopup("network")}
+            onClick={() => {
+              onPopup("network")
+            }}
           >
             <Icon src={kde.network} className="size-[22px]" />
           </button>
           <button
+            type="button"
             ref={batteryRef}
             className="kde-tray-btn"
             aria-label="Power and Battery"
             aria-expanded={popup === "power"}
-            onClick={() => onPopup("power")}
+            onClick={() => {
+              onPopup("power")
+            }}
           >
             <Icon src={kde.battery} className="size-[22px]" />
           </button>
           <Icon src={kde.arrowUp} className="size-4" />
         </div>
         <button
+          type="button"
           ref={clockRef}
           className="kde-clock"
           aria-label={`Calendar, ${time}`}
           aria-expanded={popup === "calendar"}
-          onClick={() => onPopup("calendar")}
+          onClick={() => {
+            onPopup("calendar")
+          }}
         >
           <span className="text-[15px]">{time}</span>
           <span className="text-[12.5px] opacity-90">{date}</span>
         </button>
         <button
+          type="button"
           className="kde-btn kde-btn--sm kde-peek"
           aria-label="Peek at desktop"
           onClick={onPeek}
