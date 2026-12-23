@@ -33,17 +33,47 @@ export function useAnimating(ref: RefObject<HTMLElement | null>, amount = 0) {
   return !useMotionOff() && inView;
 }
 
+/**
+ * Counts through `count` steps, only while on screen and motion is welcome.
+ * `ms` is how long a step lasts, or a function of the step.
+ */
+export function useStep(
+  count: number,
+  ms: number | ((step: number) => number),
+) {
+  const ref = useRef<HTMLDivElement>(null);
+  const animating = useAnimating(ref, 0.4);
+  const off = useMotionOff();
+  const [step, setStep] = useState(0);
+
+  useEffect(() => {
+    if (!animating) return;
+    const wait = typeof ms === "number" ? ms : ms(step);
+    const id = setInterval(() => {
+      if (!document.hidden) setStep((step + 1) % count);
+    }, wait);
+    return () => clearInterval(id);
+  }, [animating, count, ms, step]);
+
+  // Switched off, every scene rests on its first, complete picture.
+  return [ref, off ? 0 : step] as const;
+}
+
 /** Pauses every CSS animation inside `ref` while it is off screen. */
-export function usePauseOffscreen(ref: RefObject<HTMLElement | null>) {
+export function usePauseOffscreen(
+  ref: RefObject<HTMLElement | null>,
+  amount = 0,
+) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const observer = new IntersectionObserver(([entry]) =>
-      el.toggleAttribute("data-offscreen", !entry.isIntersecting),
+    const observer = new IntersectionObserver(
+      ([entry]) => el.toggleAttribute("data-offscreen", !entry.isIntersecting),
+      { threshold: amount },
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [ref]);
+  }, [ref, amount]);
 }
 
 /**
