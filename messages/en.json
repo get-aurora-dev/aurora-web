@@ -177,6 +177,22 @@
 		"helping-you": "Helping you along the way.",
 		"helping-you-text": "We include scripts and common utilities to help you get started quickly and set up some common pieces of software in an non intrusive way."
 	},
+	"Makers": {
+		"title": "Made for makers, too.",
+		"subtitle": "Learning to code, building an app or just curious? Turn on what you need and ignore the rest.",
+		"code-tab": "Code",
+		"code-title": "Ready when you are.",
+		"code-text": "One command turns on developer mode. After a restart you have VS Code, containers and virtual machines.",
+		"experiment-tab": "Experiment",
+		"experiment-title": "Try things without worry.",
+		"experiment-text": "Open a complete Ubuntu, or another Linux, inside Aurora. Install whatever you like in there and your system stays clean.",
+		"tools-tab": "Tools",
+		"tools-title": "Small tools, big help.",
+		"tools-text": "Homebrew is already set up. Thousands of handy tools are one short command away.",
+		"ai-tab": "Local AI",
+		"ai-title": "An AI that stays at home.",
+		"ai-text": "Install Ramalama with Homebrew and chat with an AI model on your own computer. Your questions never leave it."
+	},
 	"For-Developers": {
 		"title": "Aurora for developers",
 		"subtitle": "Building on a great foundation, Aurora Developer Experience (DX) is designed to make the lives of every developer easy by bundling commonly used tools and applications into one package.",
