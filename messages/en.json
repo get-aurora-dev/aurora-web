@@ -1,4 +1,8 @@
 {
+	"Motion": {
+		"pause": "Pause animations",
+		"play": "Play animations"
+	},
 	"Navbar": {
 		"end-user": "About Aurora",
 		"developer": "For Developers",
@@ -51,11 +55,11 @@
 	"Introduction": {
 		"title": "Aurora,",
 		"stargazer": "Hello stargazer, Aurora awaits you.",
-		"powered": "Powered by the awesomeness of KDE and Universal Blue, crafted for you.",
+		"powered": "Powered by KDE, built by a worldwide community of contributors.",
 		"onboard": "Get onboard the starship to your new desktop operating system.",
 		"gaze": " Let's gaze at the stars together, fellow traveller.",
 		"learn-more": "Learn more",
-		"tagline": "is here. Enjoy a privacy-respecting, fast and stable experience on your PC.",
+		"tagline": "is here. Enjoy a private, fast and smooth experience, on your PC.",
 		"go-to-docs": "Go to the docs",
 		"loop-1": "Develop your next app.",
 		"loop-2": "Launch a space rocket.",
@@ -143,6 +147,32 @@
 			}
 		}
 	},
+	"Keeps-Working": {
+		"title": "It just keeps working.",
+		"subtitle": "Aurora looks after itself, so you can get on with your day.",
+		"updates-title": "Updates take care of themselves.",
+		"updates-text": "Your system and your apps update quietly in the background. Every new version is built and tested before it reaches you.",
+		"rollback-title": "Something off? Go back.",
+		"rollback-text": "Every update is a complete system. If one misbehaves, pick the previous version in the boot menu. Your files are not touched by this.",
+		"apps-title": "One store. Thousands of apps.",
+		"apps-text": "Bazaar is your app store, powered by <flathub>Flathub</flathub>. Find an app, click install, done.",
+		"apps-donate": "Donate to Bazaar",
+		"apps-discover": "Discover Bazaar",
+		"hardware-title": "Ready for your hardware.",
+		"hardware-text": "Intel and AMD graphics work out of the box, and Nvidia RTX and GTX 16xx cards have a seperate edition with drivers built-in. Support for game controllers and many printers is included as well.",
+		"helpers-title": "A little help included.",
+		"helpers-text": "Handy ujust commands set up common software and settings for you, only when you ask.",
+		"open-title": "Open all the way down.",
+		"open-text": "Aurora is built in public from scripts and container files you can read, change and build yourself.",
+		"open-link": "See how it's made"
+	},
+	"Install-Steps": {
+		"download-title": "Download",
+		"download-text": "Pick your graphics card above and save the ISO file.",
+		"flash-title": "Flash",
+		"boot-title": "Boot",
+		"boot-text": "Back up your files, restart from the USB drive and follow the installer."
+	},
 	"For-You": {
 		"title": "How does Aurora fit in for you?",
 		"subtitle": "Here are a few reasons why you should consider using Aurora.",
@@ -154,6 +184,18 @@
 		"hardware-support-highlight": "Game on, no problem.",
 		"helping-you": "Helping you along the way.",
 		"helping-you-text": "We include scripts and common utilities to help you get started quickly and set up some common pieces of software in an non intrusive way."
+	},
+	"Makers": {
+		"title": "Made for makers.",
+		"subtitle": "Learning to code, building an app or just curious?",
+		"code-title": "Ready when you are.",
+		"code-text": "One command turns on developer mode, giving you access to developer tools and containerized development environments.",
+		"experiment-title": "Try new things.",
+		"experiment-text": "If you need a environment like Ubuntu to develop or experiment, use a distrobox to run it inside Aurora.",
+		"tools-title": "Brew away.",
+		"tools-text": "Homebrew is your virtual hardware-store for thousands of tools and utilities for every situation.",
+		"ai-title": "An AI that stays at home.",
+		"ai-text": "Install Ramalama with Homebrew and chat with an AI model on your own computer. Don't give your precious cookie recipe to Ram Altman."
 	},
 	"For-Developers": {
 		"title": "Aurora for developers",
@@ -170,6 +212,31 @@
 		"homebrew": "Homebrew on-tap",
 		"homebrew-text": "Aurora automatically includes Homebrew with every installation, making it easy to discover, install and keep your favorite CLI tools up to date. Find thousands of libraries and tools in the brew libraries, safely integrated to never mess with your host system.",
 		"homebrew-highlight": "Dev tooling has never been more convenient."
+	},
+	"Plasma-Demo": {
+		"label": "Interactive preview of the Aurora desktop",
+		"hint": "This is a recreation of KDE inside the browser. Interact with it to get a rough feel for the Aurora desktop experience.",
+		"wallpaper": "Wallpaper",
+		"not-here": "{app} is waiting for you on the real thing. This is just a small preview.",
+		"get-aurora": "Get Aurora",
+		"close": "Close"
+	},
+	"KDE-Plasma": {
+		"customize-title": "Make it yours.",
+		"customize-text": "Plasma is super customizable. Move the panel, swap the theme, add widgets. It can even match its accent color to your favorite wallpaper.",
+		"krunner-title": "Just start typing.",
+		"krunner-text": "Press Alt+Space to open apps, find files, do quick math or convert units.",
+		"tiling-title": "Windows that fall into place.",
+		"tiling-text": "Press Meta+T to draw your own layout, then hold Shift while dragging a window to snap it in.",
+		"connect-title": "Your phone, connected.",
+		"connect-text": "KDE Connect shares files, notifications and your clipboard between your phone and your PC.",
+		"apps-title": "More than a desktop.",
+		"apps-text": "KDE also makes great apps. Edit videos in Kdenlive, read documents in Okular or explore the night sky in KStars.",
+		"apps-link": "See all KDE apps",
+		"support-title": "Standing on KDE's shoulders.",
+		"support-text": "Plasma is free software, made by a worldwide community. If you enjoy it, consider giving something back.",
+		"support-donate": "Donate to KDE",
+		"support-discover": "Discover Plasma"
 	},
 	"Your-New-Desktop": {
 		"title": "This is your new desktop.",
@@ -200,7 +267,6 @@
 	"Contributors": {
 		"title": "For the community, by the community.",
 		"subtitle": "Aurora is built and maintained by the community, for the community. We are passionate in what we do.",
-		"error": "Contributors could not be loaded. Please try again later.",
 		"view-all": "View all contributors",
 		"repo-activity-title": "Repo Activity",
 		"repo-activity-powered-by": "Powered by Repobeats",
@@ -208,9 +274,6 @@
 	},
 	"Stats-Section": {
 		"title": "Project Stats",
-		"previous-slide": "Previous stats slide",
-		"next-slide": "Next stats slide",
-		"go-to-slide": "Go to {title}",
 		"slides": {
 			"countme": {
 				"title": "Aurora Growth (countme)",
@@ -236,17 +299,26 @@
 		"no-posts": "No blog posts available",
 		"view-all": "View all blog posts"
 	},
+	"Community": {
+		"docs-title": "Find your way.",
+		"docs-text": "Short guides, from your first install to the advanced tricks.",
+		"docs-install": "Install Aurora",
+		"docs-basics": "First steps",
+		"docs-apps": "Get your apps",
+		"docs-gaming": "Gaming",
+		"docs-fix": "Fix install problems",
+		"devices": "devices run Aurora every week",
+		"charts": "See the numbers",
+		"forum-title": "Ask away.",
+		"forum-text": "Stuck or just curious? Someone has probably been there before.",
+		"discord-title": "Come hang out.",
+		"discord-text": "Chat with the people who use and build Aurora.",
+		"build-title": "Build it with us.",
+		"build-text": "Code, docs, art or translations: every kind of help is welcome."
+	},
 	"Docs-Community": {
-		"title": "Documentation & Community",
-		"subtitle": "If you want to consult our documentation, contribute to it or need help / want to hang out in our community, you will find it here. We have forums and a Discord server.",
-		"docs-title": "Our documentation",
-		"docs-text": "Get help by reading the docs, or contribute to them if you want to improve them.",
-		"docs-highlight": "Knowledge at your fingertips.",
 		"contribute-docs": "Contribute to Docs",
 		"read-docs": "Read Documentation",
-		"community-title": "Community",
-		"community-text": "We have forums for you to ask questions and discuss technical topics, or join our Discord server to hang out and chat with fellow Aurora users and developers.",
-		"community-highlight": "Join the conversation.",
 		"visit-forums": "Visit Forums",
 		"join-discord": "Join Discord"
 	},

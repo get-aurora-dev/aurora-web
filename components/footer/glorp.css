@@ -1,0 +1,333 @@
+/* All parts run on the same clock, so the percentages line up:
+   0 wobble, 21 tug-of-war, 41 slurp, 51 queasy, 60 spit out, 68 chase. */
+
+.glorp {
+  --glorp-time: 18s;
+  --line: 3.5rem;
+  --size: 210px; /* Small enough for the chase to fit on a phone. */
+
+  padding-bottom: 5rem;
+}
+
+.glorp__status {
+  height: var(--line);
+  overflow: hidden;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.75rem;
+}
+
+.glorp__lines p {
+  display: grid;
+  place-items: center;
+  height: var(--line);
+}
+
+.glorp__scene {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  margin: 3.5rem auto 0;
+}
+
+.glorp__scene > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Turning points: the hull's middle and the penguin's belly. */
+.glorp__ship {
+  transform-origin: 51% 35%;
+}
+
+.glorp__penguin {
+  transform-origin: 32.5% 80%;
+}
+
+@media (width >= 48rem) {
+  .glorp {
+    --line: 2rem;
+    --size: 267px;
+  }
+}
+
+html[data-motion="on"] .glorp__lines {
+  animation: glorp-lines var(--glorp-time) infinite;
+}
+
+html[data-motion="on"] .glorp__ship {
+  animation: glorp-ship var(--glorp-time) ease-in-out infinite;
+}
+
+html[data-motion="on"] .glorp__beam {
+  animation: glorp-beam var(--glorp-time) linear infinite;
+}
+
+html[data-motion="on"] .glorp__penguin {
+  animation: glorp-penguin var(--glorp-time) ease-in-out infinite;
+}
+
+@keyframes glorp-lines {
+  0%,
+  20% {
+    transform: translateY(0);
+  }
+  21.5%,
+  41% {
+    transform: translateY(calc(var(--line) * -1));
+  }
+  42.5%,
+  50% {
+    transform: translateY(calc(var(--line) * -2));
+  }
+  51.5%,
+  67% {
+    transform: translateY(calc(var(--line) * -3));
+  }
+  68.5%,
+  89% {
+    transform: translateY(calc(var(--line) * -4));
+  }
+  90.5%,
+  100% {
+    transform: translateY(calc(var(--line) * -5));
+  }
+}
+
+@keyframes glorp-ship {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0);
+  }
+  7% {
+    transform: translate(1%, -2%) scale(1) rotate(1.5deg);
+  }
+  14% {
+    transform: translate(-1%, 1%) scale(1) rotate(-1.5deg);
+  }
+  20% {
+    transform: translate(0, 0) scale(1) rotate(0);
+  }
+
+  /* Pulling harder, being pulled back. */
+  23% {
+    transform: translate(-1%, -3%) scale(0.98, 1.03) rotate(-4deg);
+  }
+  26% {
+    transform: translate(2%, 5%) scale(1.03, 0.97) rotate(4deg);
+  }
+  29% {
+    transform: translate(-1%, -4%) scale(0.98, 1.03) rotate(-5deg);
+  }
+  32% {
+    transform: translate(2%, 7%) scale(1.04, 0.96) rotate(6deg);
+  }
+  36% {
+    transform: translate(0, 0) scale(1) rotate(0);
+  }
+
+  /* Gulp. */
+  41% {
+    transform: translate(0, 1%) scale(1) rotate(0);
+  }
+  43% {
+    transform: translate(0, 4%) scale(1.16, 0.82) rotate(0);
+  }
+  45% {
+    transform: translate(0, -5%) scale(0.9, 1.14) rotate(0);
+  }
+  47% {
+    transform: translate(0, 1%) scale(1.05, 0.96) rotate(0);
+  }
+  49% {
+    transform: translate(0, 0) scale(1) rotate(0);
+  }
+
+  /* That did not agree with it. */
+  52% {
+    transform: translate(-1%, 0) scale(1.05) rotate(-6deg);
+  }
+  54% {
+    transform: translate(1%, 0) scale(1.08) rotate(7deg);
+  }
+  56% {
+    transform: translate(-1%, 0) scale(1.12) rotate(-9deg);
+  }
+  58% {
+    transform: translate(1%, 0) scale(1.17) rotate(9deg);
+  }
+  59.5% {
+    transform: translate(0, 4%) scale(1.25, 0.78) rotate(0);
+  }
+  61% {
+    transform: translate(2%, -13%) scale(0.86, 1.2) rotate(6deg);
+  }
+  64% {
+    transform: translate(0, 2%) scale(1.03, 0.98) rotate(-2deg);
+  }
+  66% {
+    transform: translate(0, 0) scale(1) rotate(0);
+  }
+
+  /* Wait, where is it going? A look, a wind-up, and after it. */
+  70% {
+    transform: translate(0, 0) scale(1) rotate(0);
+  }
+  72% {
+    transform: translate(0, -5%) scale(0.95, 1.07) rotate(-8deg);
+  }
+  76% {
+    transform: translate(5%, -3%) scale(1.04, 0.97) rotate(12deg);
+  }
+  81% {
+    transform: translate(-54%, -3%) scale(1.06, 0.95) rotate(-14deg);
+  }
+  84% {
+    transform: translate(-46%, -1%) scale(1) rotate(5deg);
+  }
+  87% {
+    transform: translate(-48%, -2%) scale(1) rotate(0);
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(0);
+  }
+}
+
+@keyframes glorp-beam {
+  0%,
+  21% {
+    opacity: 1;
+  }
+  23%,
+  29% {
+    opacity: 1;
+  }
+  26%,
+  32% {
+    opacity: 0.45;
+  }
+  36%,
+  41% {
+    opacity: 1;
+  }
+  42.5%,
+  82% {
+    opacity: 0;
+  }
+  84%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Scale comes before rotate, so it squashes on the screen's axes. */
+@keyframes glorp-penguin {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0);
+  }
+  5% {
+    transform: translate(2%, -3%) scale(1) rotate(10deg);
+  }
+  10% {
+    transform: translate(-2%, 0) scale(1) rotate(-9deg);
+  }
+  15% {
+    transform: translate(2%, -4%) scale(1) rotate(12deg);
+  }
+  20% {
+    transform: translate(0, -2%) scale(1) rotate(0);
+  }
+
+  23% {
+    transform: translate(4%, -10%) scale(0.92, 1.1) rotate(8deg);
+  }
+  26% {
+    transform: translate(-3%, 7%) scale(1.05, 0.95) rotate(-20deg);
+  }
+  29% {
+    transform: translate(5%, -11%) scale(0.9, 1.13) rotate(14deg);
+  }
+  32% {
+    transform: translate(-4%, 9%) scale(1.06, 0.94) rotate(-26deg);
+  }
+  36% {
+    transform: translate(-1%, 4%) scale(1) rotate(0);
+  }
+
+  /* Slurp. */
+  38.5% {
+    transform: translate(-2%, 7%) scale(1.15, 0.85) rotate(0);
+    animation-timing-function: ease-in;
+  }
+  41% {
+    transform: translate(9%, -20%) scale(0.35, 1.35) rotate(0);
+    opacity: 1;
+  }
+  41.8% {
+    transform: translate(10%, -30%) scale(0.15) rotate(0);
+    opacity: 0;
+  }
+
+  /* Ptooey. */
+  60% {
+    transform: translate(10%, -30%) scale(0.15) rotate(20deg);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  60.4% {
+    opacity: 1;
+  }
+  62.5% {
+    transform: translate(2%, -4%) scale(1) rotate(-110deg);
+    animation-timing-function: ease-in;
+  }
+  64.5% {
+    transform: translate(-4%, 21%) scale(1.3, 0.65) rotate(-214deg);
+  }
+  66% {
+    transform: translate(-5%, 9%) scale(0.92, 1.12) rotate(-214deg);
+  }
+  67.5% {
+    transform: translate(-6%, 17%) scale(1.12, 0.88) rotate(-214deg);
+  }
+
+  /* Upright at last: a moment of dignity, then run for it. */
+  69%,
+  71.5% {
+    transform: translate(-6%, 15%) scale(1) rotate(-214deg);
+  }
+  73% {
+    transform: translate(-14%, 10%) scale(1) rotate(-228deg);
+  }
+  74.5% {
+    transform: translate(-22%, 15%) scale(1.05, 0.93) rotate(-200deg);
+  }
+  76% {
+    transform: translate(-30%, 10%) scale(1) rotate(-228deg);
+  }
+  77.5% {
+    transform: translate(-38%, 15%) scale(1.05, 0.93) rotate(-200deg);
+  }
+  79% {
+    transform: translate(-46%, 10%) scale(1) rotate(-228deg);
+  }
+  80.5% {
+    transform: translate(-54%, 15%) scale(1.05, 0.93) rotate(-200deg);
+  }
+
+  /* Caught. */
+  83.5% {
+    transform: translate(-54%, 15%) scale(1.1, 0.88) rotate(-214deg);
+  }
+  86% {
+    transform: translate(-48%, 0) scale(0.95, 1.08) rotate(-250deg);
+  }
+  92% {
+    transform: translate(-31%, -3%) scale(1) rotate(-318deg);
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(-360deg);
+  }
+}

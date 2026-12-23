@@ -26,6 +26,7 @@ import contributorsData from "@/data/contributors.json";
 import contributorsCache from "@/data/contributors-cache.json";
 import { StarsBackground } from "@/components/ui/stars-background";
 import SharedNavbar from "@/components/nav/SharedNavbar";
+import StatsSection from "@/components/sections/stats";
 
 type GitHubContributor = {
   login: string;
@@ -137,7 +138,7 @@ export default function ContributorsPage() {
 
   return (
     <div className="relative min-h-screen bg-gray-950 text-white">
-      <StarsBackground starDensity={0.0003} static />
+      <StarsBackground />
       <SharedNavbar variant="page" />
 
       <main className="relative z-10 mx-auto max-w-(--breakpoint-xl) px-6 pb-16 pt-32">
@@ -310,6 +311,8 @@ export default function ContributorsPage() {
             </div>
           </section>
         )}
+
+        <StatsSection />
 
         {/* Join CTA */}
         <section className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-8 text-center">

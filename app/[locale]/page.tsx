@@ -3,7 +3,7 @@
 import SharedNavbar from "@/components/nav/SharedNavbar";
 import AboutAuroraNew from "@/components/sections/about/about-aurora-new";
 import Hero from "@/components/sections/hero";
-import StatsSection from "@/components/sections/stats";
+import { scrollBehavior } from "@/lib/motion";
 import { type RefObject, useCallback, useRef } from "react";
 
 export default function Home() {
@@ -19,7 +19,7 @@ export default function Home() {
 			news: newsRef,
 		};
 		refs[section]?.current?.scrollIntoView({
-			behavior: "smooth",
+			behavior: scrollBehavior(),
 			block: "start",
 		});
 	}, []);
@@ -28,13 +28,16 @@ export default function Home() {
 		<div>
 			<SharedNavbar variant="home" onScrollTo={handleScrollTo} />
 			<main className="min-h-dvh">
-				<Hero introRef={introRef} aboutRef={aboutRef} />
+				<Hero
+					introRef={introRef}
+					aboutRef={aboutRef}
+					downloadRef={downloadRef}
+				/>
 				<AboutAuroraNew
 					aboutRef={aboutRef}
 					downloadRef={downloadRef}
 					newsRef={newsRef}
 				/>
-				<StatsSection />
 			</main>
 		</div>
 	);

@@ -17,7 +17,7 @@ import {
 	Image,
 	Palette,
 } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion } from "@/lib/motion-library";
 import useEmblaCarousel from "embla-carousel-react";
 import SharedNavbar from "@/components/nav/SharedNavbar";
 import { StarsBackground } from "@/components/ui/stars-background";
@@ -332,7 +332,7 @@ export default function ArtGalleryPage() {
 
 	return (
 		<div className="relative min-h-screen bg-gray-950 text-white">
-			<StarsBackground starDensity={0.0003} static />
+			<StarsBackground />
 			<SharedNavbar variant="page" />
 
 			<main className="relative z-10 mx-auto max-w-(--breakpoint-2xl) px-6 pb-16 pt-32">

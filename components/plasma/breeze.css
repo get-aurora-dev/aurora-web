@@ -1,0 +1,103 @@
+/* Breeze window decoration. Metrics and colours are taken from KDE/breeze:
+   kdecoration/breezedecoration.cpp, breezebutton.cpp and BreezeDark.colors. */
+
+.breeze-frame {
+  overflow: hidden;
+  border-radius: 5px;
+  background: #202326;
+  color: #fcfcfc;
+  font-size: 13.33px; /* 10pt, Plasma's default */
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* On its own for Bazaar, which brings its own window shape. */
+.breeze-frame,
+.breeze-shadow {
+  /* The outline sits outside the window, then Breeze's "Large" shadow. */
+  box-shadow:
+    0 0 0 1px #52565a,
+    0 12px 48px rgb(0 0 0 / 0.8),
+    0 6px 24px rgb(0 0 0 / 0.2);
+}
+
+/* Titlebar and toolbar share one header that darkens with the window. */
+.breeze-header {
+  background: #292c30;
+  transition: background-color 0.15s ease;
+}
+
+.breeze-titlebar {
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 28px;
+  padding: 0 4px;
+  user-select: none;
+}
+
+.breeze-titlebar__icon {
+  width: 18px;
+  height: 18px;
+  margin-left: 1px;
+}
+
+.breeze-titlebar__buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+/* On hover the circle takes the text colour and the symbol the titlebar's. */
+.breeze-button {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  transition:
+    background-color 0.1s ease,
+    color 0.1s ease;
+}
+
+.breeze-button svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.01;
+  stroke-linecap: round;
+}
+
+button.breeze-button:hover {
+  background: #fcfcfc;
+  color: #292c30;
+}
+
+button.breeze-button--close:hover {
+  background: #ff98a2;
+}
+
+button.breeze-button:focus-visible {
+  outline: 1px solid #fcfcfc;
+}
+
+[data-active="false"] > .breeze-frame,
+[data-active="false"] > .breeze-shadow {
+  box-shadow:
+    0 0 0 1px #4c4f52,
+    0 12px 48px rgb(0 0 0 / 0.8),
+    0 6px 24px rgb(0 0 0 / 0.2);
+}
+
+[data-active="false"] > .breeze-frame .breeze-header {
+  background: #202326;
+}
+
+[data-active="false"] > .breeze-frame .breeze-titlebar {
+  color: #a1a9b1;
+}
+
+[data-maximized="true"] > .breeze-frame,
+[data-maximized="true"] > .breeze-shadow {
+  border-radius: 0;
+  box-shadow: none;
+}

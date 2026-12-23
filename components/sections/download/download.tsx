@@ -1,18 +1,16 @@
 "use client";
 
-import {
-  ArrowUpRight,
-  CloudDownload,
-  ShieldCheck,
-  Cpu,
-  Info,
-  CheckCircle2,
-  ChevronRight,
-  HardDriveDownload,
-} from "lucide-react";
-import { RefObject, useState } from "react";
-import { useTranslations } from "next-intl";
+import { BreezeWindow } from "@/components/plasma/breeze-window";
+import { Wallpaper } from "@/components/ui/wallpaper";
 import { getImageName } from "@/lib/utils/download";
+import {
+  CheckCircle2,
+  Cpu,
+  HardDriveDownload,
+  ShieldCheck,
+} from "lucide-react";
+import { useTranslations } from "next-intl";
+import { type ReactNode, type RefObject, useState } from "react";
 
 type GPU = "mesa" | "nvidia" | "";
 
@@ -24,134 +22,134 @@ export default function DownloadAurora({
   const [primaryGPU, setPrimaryGPU] = useState<GPU>("");
   const imageName = getImageName(false, primaryGPU, "");
   const t = useTranslations("Download-Component");
+  const steps = useTranslations("Install-Steps");
 
   return (
     <div
       ref={downloadRef}
-      className="flex min-h-dvh/50 items-center justify-center p-6"
       id="download"
+      className="w-full max-w-(--breakpoint-2xl) scroll-mt-4"
     >
-      <div className="w-full max-w-4xl space-y-10">
-        {/* Header */}
-        <div className="text-center">
-          <h1 className="bg-linear-to-r from-aurora-blue to-aurora-lightorange bg-clip-text py-2 text-4xl font-bold text-transparent lg:text-6xl">
-            {t("title")}
-          </h1>
-          <p className="mt-3 text-lg text-zinc-400">{t("gpu-description")}</p>
-        </div>
+      <BreezeWindow
+        title={t("title")}
+        icon={<img src="/aurora-logo-white.svg" alt="" className="size-4" />}
+      >
+        <div className="relative text-base">
+          <Wallpaper
+            id="wallpaper-5"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-linear-to-b from-gray-950/50 via-gray-950/70 to-gray-950/95" />
 
-        <div className="rounded-xl border border-zinc-700/50 bg-zinc-950/60 p-8 text-white backdrop-blur-md">
-          <div className="space-y-8">
-            {/* Step 1 — GPU Selection */}
-            <div className="space-y-4">
-              <StepLabel number={1} done={!!primaryGPU} label={t("primary-gpu")} />
-
-              <div className="grid gap-3 sm:grid-cols-2">
-                <GPUCard
-                  selected={primaryGPU === "mesa"}
-                  onClick={() => setPrimaryGPU("mesa")}
-                  title={t("intel-amd")}
-                />
-                <GPUCard
-                  selected={primaryGPU === "nvidia"}
-                  onClick={() => setPrimaryGPU("nvidia")}
-                  title={t("nvidia")}
-                />
-              </div>
+          <div className="relative mx-auto flex max-w-5xl flex-col gap-10 px-4 py-16 md:px-10 lg:py-28">
+            <div className="text-center">
+              <h2 className="py-2 text-4xl font-bold lg:text-7xl">
+                {t("title")}
+              </h2>
+              <p className="mx-auto mt-3 max-w-3xl text-xl text-balance text-zinc-200">
+                {t("gpu-description")}
+              </p>
             </div>
 
-            <div className="space-y-4">
-              <StepLabel
-                number={2}
-                done={false}
-                label={primaryGPU ? t("ready-to-download") : t("select-hardware-config")}
-                muted={!primaryGPU}
+            <div className="grid gap-4 md:grid-cols-2">
+              <GPUCard
+                selected={primaryGPU === "mesa"}
+                onClick={() => {
+                  setPrimaryGPU("mesa");
+                }}
+                title={t("intel-amd")}
               />
-
-              {primaryGPU ? (
-                <div className="space-y-4">
-                  <div className="flex items-start gap-3 rounded-xl border border-aurora-blue/20 bg-aurora-blue/5 px-4 py-3">
-                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-aurora-blue" />
-                    <p className="text-sm text-zinc-300">
-                      {t("recommend-using")}{" "}
-                      <a
-                        className="inline-flex items-center gap-0.5 font-semibold text-aurora-blue underline underline-offset-2 transition-colors hover:text-white"
-                        href="https://fedoraproject.org/workstation/download"
-                      >
-                        {t("fedora-image-writer")}
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>{" "}
-                      {t("create-usb")}{" "}
-                    </p>
-                  </div>
-                  {/* Download Buttons */}
-                  <DownloadButtons imageName={imageName} />
-
-
-
-                  {/* Extra Info */}
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <InfoPanel title={t("developer-mode")}>
-                      {t("run")}{" "}
-                      <code className="rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-xs text-aurora-blue">
-                        ujust devmode
-                      </code>{" "}
-                      {t("run-after-install")}{" "}
-                      <a
-                        href="https://docs.getaurora.dev/dx/aurora-dx-intro"
-                        className="text-aurora-blue underline underline-offset-2 hover:text-white"
-                      >
-                        {t("learn-more")}
-                      </a>
-                    </InfoPanel>
-
-                    <InfoPanel title={t("rebasing")}>
-                      {t.rich("image-name-will-be", {
-                        name: imageName.replace("-stable", ":stable"),
-                        bold: (chunks) => (
-                          <strong className="font-semibold text-white">{chunks}</strong>
-                        ),
-                      })}
-                    </InfoPanel>
-                  </div>
-                </div>
-              ) : (
-                <div className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-zinc-700/50 py-8 text-zinc-500">
-                  <ChevronRight className="h-4 w-4" />
-                  <span className="text-sm">{t("choose-gpu")}</span>
-                </div>
-              )}
+              <GPUCard
+                selected={primaryGPU === "nvidia"}
+                onClick={() => {
+                  setPrimaryGPU("nvidia");
+                }}
+                title={t("nvidia")}
+              />
             </div>
+
+            {primaryGPU ? (
+              <div className="space-y-4">
+                <DownloadButtons imageName={imageName} />
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <InfoPanel title={t("developer-mode")}>
+                    {t("run")}{" "}
+                    <code className="rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-aurora-blue">
+                      ujust devmode
+                    </code>{" "}
+                    {t("run-after-install")}{" "}
+                    <a
+                      href="https://docs.getaurora.dev/dx/aurora-dx-intro"
+                      className="text-aurora-blue underline underline-offset-2 hover:text-white"
+                    >
+                      {t("learn-more")}
+                    </a>
+                  </InfoPanel>
+                  <InfoPanel title={t("rebasing")}>
+                    {t.rich("image-name-will-be", {
+                      name: imageName.replace("-stable", ":stable"),
+                      bold: (chunks) => (
+                        <strong className="font-semibold text-white">
+                          {chunks}
+                        </strong>
+                      ),
+                    })}
+                  </InfoPanel>
+                </div>
+              </div>
+            ) : (
+              <p className="text-center text-lg text-zinc-200">
+                {t("choose-gpu")}
+              </p>
+            )}
+
+            <ol className="grid gap-8 border-t border-white/15 pt-10 md:grid-cols-3">
+              <Step number={1} title={steps("download-title")}>
+                {steps("download-text")}
+              </Step>
+              <Step number={2} title={steps("flash-title")}>
+                {t("recommend-using")}{" "}
+                <a
+                  className="font-semibold text-aurora-blue underline underline-offset-2 transition-colors hover:text-white"
+                  href="https://fedoraproject.org/workstation/download"
+                >
+                  {t("fedora-image-writer")}
+                </a>{" "}
+                {t("create-usb")}
+              </Step>
+              <Step number={3} title={steps("boot-title")}>
+                {steps("boot-text")}
+              </Step>
+            </ol>
           </div>
         </div>
-      </div>
+      </BreezeWindow>
     </div>
   );
 }
 
-function StepLabel({
+function Step({
   number,
-  done,
-  label,
-  muted = false,
+  title,
+  children,
 }: {
   number: number;
-  done: boolean;
-  label: string;
-  muted?: boolean;
+  title: string;
+  children: ReactNode;
 }) {
   return (
-    <div className={`flex items-center gap-3 ${muted ? "opacity-40" : ""}`}>
+    <li className="flex gap-4">
       <span
-        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-bold transition-colors ${done
-            ? "bg-aurora-blue text-zinc-950"
-            : "border border-zinc-600 text-zinc-400"
-          }`}
+        aria-hidden
+        className="grid size-10 shrink-0 place-items-center rounded-full bg-white/15 text-lg font-bold"
       >
-        {done ? <CheckCircle2 className="h-4 w-4" /> : number}
+        {number}
       </span>
-      <h2 className="text-base font-semibold text-zinc-100">{label}</h2>
-    </div>
+      <div>
+        <h3 className="text-xl font-semibold">{title}</h3>
+        <p className="mt-1 leading-relaxed text-zinc-300">{children}</p>
+      </div>
+    </li>
   );
 }
 
@@ -166,22 +164,22 @@ function GPUCard({
 }) {
   return (
     <button
+      type="button"
+      aria-pressed={selected}
       onClick={onClick}
-      className={`group relative flex w-full items-center gap-4 rounded-2xl border p-5 text-left transition-all duration-200 ${selected
-          ? "border-aurora-blue/60 bg-aurora-blue/10 shadow-lg shadow-aurora-blue/10"
-          : "border-zinc-700/50 bg-zinc-900/30 hover:border-zinc-600 hover:bg-zinc-900/50"
-        }`}
+      className={`flex w-full items-center gap-4 rounded-2xl border-2 p-6 text-left backdrop-blur-xl transition-colors md:p-8 ${
+        selected
+          ? "border-aurora-blue bg-aurora-darkblue/50"
+          : "border-white/20 bg-gray-950/60 hover:border-white/50"
+      }`}
     >
-      <span
-        className={`h-3 w-3 shrink-0 rounded-full transition-colors ${selected ? "bg-aurora-blue" : "bg-zinc-600 group-hover:bg-zinc-400"
-          }`}
+      <Cpu className="size-9 shrink-0 text-aurora-blue" />
+      <span className="flex-1 text-xl font-semibold text-white md:text-2xl">
+        {title}
+      </span>
+      <CheckCircle2
+        className={`size-7 shrink-0 text-aurora-blue ${selected ? "" : "invisible"}`}
       />
-      <div>
-        <p className="font-semibold text-white">{title}</p>
-      </div>
-      {selected && (
-        <CheckCircle2 className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-aurora-blue" />
-      )}
     </button>
   );
 }
@@ -191,12 +189,12 @@ function InfoPanel({
   children,
 }: {
   title: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-zinc-700/40 bg-zinc-900/30 p-4">
-      <p className="mb-1.5 text-sm font-semibold text-zinc-300">{title}</p>
-      <p className="text-xs leading-relaxed text-zinc-400">{children}</p>
+    <div className="rounded-xl border border-white/15 bg-gray-950/60 p-4 backdrop-blur-xl">
+      <p className="mb-1.5 font-semibold text-white">{title}</p>
+      <p className="text-sm leading-relaxed text-zinc-300">{children}</p>
     </div>
   );
 }
@@ -207,10 +205,10 @@ function DownloadButtons({ imageName }: { imageName: string }) {
   const t = useTranslations("Download-Component");
 
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid gap-4 sm:grid-cols-2">
       <a
         href={downloadLink}
-        className="group flex items-center justify-center gap-3 rounded-xl border border-none bg-linear-to-r from-aurora-blue via-aurora-darkblue to-aurora-orangina px-6 py-5 font-semibold text-white shadow-lg transition-all duration-200 hover:scale-[1.02] hover:shadow-aurora-darkblue/30 hover:shadow-xl"
+        className="group flex items-center justify-center gap-3 rounded-xl border border-none bg-linear-to-r from-aurora-blue via-aurora-darkblue to-aurora-orangina px-6 py-5 font-semibold text-white shadow-lg transition-all duration-200 hover:scale-[1.02] hover:shadow-xl hover:shadow-aurora-darkblue/30"
       >
         <HardDriveDownload className="h-5 w-5 shrink-0 transition-transform group-hover:scale-110" />
         <span>{t("download-iso")}</span>
@@ -218,7 +216,7 @@ function DownloadButtons({ imageName }: { imageName: string }) {
 
       <a
         href={checksumLink}
-        className="group flex items-center justify-center gap-3 rounded-xl border border-zinc-700/50 bg-zinc-900/40 px-6 py-5 font-semibold text-zinc-300 shadow-lg transition-all duration-200 hover:scale-[1.02] hover:border-zinc-500 hover:text-white hover:shadow-xl"
+        className="group flex items-center justify-center gap-3 rounded-xl border border-white/20 bg-gray-950/60 px-6 py-5 font-semibold text-zinc-300 shadow-lg transition-all duration-200 hover:scale-[1.02] hover:border-zinc-500 hover:text-white hover:shadow-xl"
       >
         <ShieldCheck className="h-5 w-5 shrink-0 text-zinc-400 transition-transform group-hover:scale-110 group-hover:text-white" />
         <span>{t("checksum")}</span>

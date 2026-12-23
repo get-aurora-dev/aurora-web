@@ -1,4 +1,8 @@
 {
+	"Motion": {
+		"pause": "Wstrzymaj animacje",
+		"play": "Odtwórz animacje"
+	},
 	"Navbar": {
 		"end-user": "O Aurorze",
 		"developer": "Dla deweloperów",
@@ -169,6 +173,31 @@
 		"homebrew-text": "Aurora automatycznie zawiera Homebrew, co ułatwia odkrywanie, instalowanie i aktualizowanie ulubionych narzędzi CLI. Znajdź tysiące bibliotek i narzędzi, które nie ingerują w Twój system.",
 		"homebrew-highlight": "Narzędzia deweloperskie nigdy nie były tak wygodne."
 	},
+	"Plasma-Demo": {
+		"label": "Interaktywny podgląd pulpitu Aurory",
+		"hint": "Ten pulpit działa naprawdę. Otwórz menu, wypróbuj terminal, zmień tapetę.",
+		"wallpaper": "Tapeta",
+		"not-here": "{app} czeka na Ciebie w prawdziwej Aurorze. To tylko mały podgląd.",
+		"get-aurora": "Pobierz Aurorę",
+		"close": "Zamknij"
+	},
+	"KDE-Plasma": {
+		"customize-title": "Urządź go po swojemu.",
+		"customize-text": "Przesuń panel, zmień motyw, dodaj widżety. Plasma potrafi nawet dopasować kolor akcentu do Twojej tapety.",
+		"krunner-title": "Po prostu zacznij pisać.",
+		"krunner-text": "Naciśnij Alt+Spacja, aby otwierać aplikacje, znajdować pliki, szybko coś obliczyć lub przeliczyć jednostki.",
+		"tiling-title": "Okna na swoim miejscu.",
+		"tiling-text": "Naciśnij Meta+T, aby stworzyć własny układ, a potem przytrzymaj Shift podczas przeciągania okna, aby je przyciągnąć.",
+		"connect-title": "Twój telefon, połączony.",
+		"connect-text": "KDE Connect udostępnia pliki, powiadomienia i schowek między telefonem a komputerem.",
+		"apps-title": "Więcej niż pulpit.",
+		"apps-text": "KDE tworzy też świetne aplikacje. Montuj filmy w Kdenlive, czytaj dokumenty w Okularze lub odkrywaj nocne niebo w KStars.",
+		"apps-link": "Zobacz wszystkie aplikacje KDE",
+		"support-title": "Na barkach KDE.",
+		"support-text": "Plasma to wolne oprogramowanie tworzone przez społeczność z całego świata. Jeśli Ci się podoba, rozważ wsparcie projektu.",
+		"support-donate": "Wesprzyj KDE",
+		"support-discover": "Odkryj Plasmę"
+	},
 	"Your-New-Desktop": {
 		"title": "To jest Twój nowy pulpit.",
 		"subtitle": "Włącz komputer i poczuj się jak w domu, od pierwszego momentu. Bez rozpraszaczy ani reklam. Twórz szybciej niż kiedykolwiek. Eksploruj Galaktykę. Napisz swoją następną powieść.",
@@ -198,7 +227,6 @@
 	"Contributors": {
 		"title": "Dla społeczności, od społeczności.",
 		"subtitle": "Aurora jest tworzona i utrzymywana przez społeczność, dla społeczności. Robimy to z pasją.",
-		"error": "Nie udało się załadować listy współtwórców. Spróbuj ponownie później.",
 		"view-all": "Zobacz wszystkich współtwórców",
 		"repo-activity-title": "Aktywność repozytorium",
 		"repo-activity-powered-by": "Napędzane przez Repobeats",
@@ -206,9 +234,6 @@
 	},
 	"Stats-Section": {
 		"title": "Statystyki projektu",
-		"previous-slide": "Poprzedni slajd",
-		"next-slide": "Następny slajd",
-		"go-to-slide": "Przejdź do {title}",
 		"slides": {
 			"countme": {
 				"title": "Wzrost Aurory (countme)",
@@ -234,17 +259,26 @@
 		"no-posts": "Brak dostępnych wpisów",
 		"view-all": "Zobacz wszystkie wpisy"
 	},
+	"Community": {
+		"docs-title": "Znajdź swoją drogę.",
+		"docs-text": "Krótkie poradniki, od pierwszej instalacji po zaawansowane sztuczki.",
+		"docs-install": "Zainstaluj Aurorę",
+		"docs-basics": "Pierwsze kroki",
+		"docs-apps": "Zdobądź aplikacje",
+		"docs-gaming": "Gry",
+		"docs-fix": "Rozwiąż problemy z instalacją",
+		"devices": "urządzeń używa Aurory co tydzień",
+		"charts": "Zobacz liczby",
+		"forum-title": "Śmiało pytaj.",
+		"forum-text": "Utknąłeś albo jesteś ciekaw? Ktoś pewnie już przez to przechodził.",
+		"discord-title": "Wpadnij pogadać.",
+		"discord-text": "Porozmawiaj z ludźmi, którzy używają Aurory i ją tworzą.",
+		"build-title": "Twórz ją z nami.",
+		"build-text": "Kod, dokumentacja, grafika czy tłumaczenia: każda pomoc jest mile widziana."
+	},
 	"Docs-Community": {
-		"title": "Dokumentacja i społeczność",
-		"subtitle": "Jeśli chcesz przejrzeć dokumentację, pomóc w jej tworzeniu lub potrzebujesz wsparcia, znajdziesz to tutaj. Mamy forum i serwer Discord.",
-		"docs-title": "Nasza dokumentacja",
-		"docs-text": "Uzyskaj pomoc, czytając dokumentację, lub pomóż ją ulepszać.",
-		"docs-highlight": "Wiedza na wyciągnięcie ręki.",
 		"contribute-docs": "Współtwórz dokumentację",
 		"read-docs": "Czytaj dokumentację",
-		"community-title": "Społeczność",
-		"community-text": "Mamy forum do zadawania pytań i dyskusji technicznych, a także serwer Discord, gdzie możesz pogadać z użytkownikami oraz twórcami Aurory.",
-		"community-highlight": "Dołącz do rozmowy.",
 		"visit-forums": "Odwiedź forum",
 		"join-discord": "Dołącz do Discorda"
 	},

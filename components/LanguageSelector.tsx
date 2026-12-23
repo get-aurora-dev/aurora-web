@@ -1,47 +1,47 @@
 "use client";
 
-import { useLocale } from "next-intl";
-import { useRouter, usePathname } from "@/i18n/routing";
+import { type Locale, languages } from "@/i18n/config";
+import { usePathname, useRouter } from "@/i18n/routing";
+import { ChevronDown, Globe } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import { useTransition } from "react";
-import { Globe } from "lucide-react";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { languages, type Locale } from "@/i18n/config";
 
 export default function LanguageSelector() {
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
+  const t = useTranslations("Language");
   const [isPending, startTransition] = useTransition();
 
-  const handleLocaleChange = (newLocale: string) => {
-    startTransition(() => {
-      router.replace({ pathname }, { locale: newLocale as Locale });
-    });
-  };
-
   return (
-    <Select value={locale} onValueChange={handleLocaleChange} disabled={isPending}>
-      <SelectTrigger className="w-auto gap-2 border-none bg-transparent text-white hover:bg-white/10 focus:ring-0 focus:ring-offset-0">
-        <Globe size={18} />
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent className="border-zinc-700 bg-zinc-900/95 backdrop-blur-xl">
-        {languages.map((lang) => (
-          <SelectItem
-            key={lang.code}
-            value={lang.code}
-            className="text-white focus:bg-white/10 focus:text-white"
-          >
-            {lang.nativeName}
-          </SelectItem>
+    <div className="relative flex items-center rounded-md text-sm text-white transition-colors hover:bg-white/10">
+      <Globe
+        aria-hidden
+        size={18}
+        className="pointer-events-none absolute left-3"
+      />
+      <select
+        aria-label={t("select")}
+        value={locale}
+        disabled={isPending}
+        onChange={({ target }) => {
+          startTransition(() => {
+            router.replace({ pathname }, { locale: target.value as Locale });
+          });
+        }}
+        className="field-sizing-content cursor-pointer appearance-none rounded-md bg-transparent py-2.5 pr-9 pl-9.5 scheme-dark"
+      >
+        {languages.map(({ code, nativeName }) => (
+          <option key={code} value={code}>
+            {nativeName}
+          </option>
         ))}
-      </SelectContent>
-    </Select>
+      </select>
+      <ChevronDown
+        aria-hidden
+        size={16}
+        className="pointer-events-none absolute right-3 opacity-50"
+      />
+    </div>
   );
 }

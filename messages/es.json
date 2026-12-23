@@ -1,4 +1,8 @@
 {
+	"Motion": {
+		"pause": "Pausar animaciones",
+		"play": "Reproducir animaciones"
+	},
 	"Navbar": {
 		"end-user": "Sobre Aurora",
 		"developer": "Para Desarrolladores",
@@ -169,6 +173,31 @@
 		"homebrew-text": "Aurora incluye Homebrew, facilitando descubrir, instalar y mantener tus herramientas CLI favoritas actualizadas. Encuentra miles de librerías y herramientas en Brew, integradas para que no conflicten con tu sistema.",
 		"homebrew-highlight": "Las herramientas de desarollo nunca habían sido tan prácticas."
 	},
+	"Plasma-Demo": {
+		"label": "Vista previa interactiva del escritorio de Aurora",
+		"hint": "Este funciona de verdad. Abre el menú, prueba la terminal, cambia el fondo de pantalla.",
+		"wallpaper": "Fondo de pantalla",
+		"not-here": "{app} te espera en el Aurora de verdad. Esto es solo una pequeña vista previa.",
+		"get-aurora": "Obtener Aurora",
+		"close": "Cerrar"
+	},
+	"KDE-Plasma": {
+		"customize-title": "Hazlo tuyo.",
+		"customize-text": "Mueve el panel, cambia el tema, añade widgets. Plasma incluso puede adaptar su color de acento a tu fondo de pantalla.",
+		"krunner-title": "Solo empieza a escribir.",
+		"krunner-text": "Pulsa Alt+Espacio para abrir aplicaciones, encontrar archivos, hacer cálculos rápidos o convertir unidades.",
+		"tiling-title": "Ventanas que encajan en su sitio.",
+		"tiling-text": "Pulsa Meta+T para dibujar tu propia distribución y mantén pulsada la tecla Mayús al arrastrar una ventana para encajarla.",
+		"connect-title": "Tu teléfono, conectado.",
+		"connect-text": "KDE Connect comparte archivos, notificaciones y el portapapeles entre tu teléfono y tu PC.",
+		"apps-title": "Más que un escritorio.",
+		"apps-text": "KDE también crea grandes aplicaciones. Edita vídeos en Kdenlive, lee documentos en Okular o explora el cielo nocturno en KStars.",
+		"apps-link": "Ver todas las aplicaciones de KDE",
+		"support-title": "A hombros de KDE.",
+		"support-text": "Plasma es software libre, creado por una comunidad mundial. Si lo disfrutas, considera devolver algo.",
+		"support-donate": "Donar a KDE",
+		"support-discover": "Descubrir Plasma"
+	},
 	"Your-New-Desktop": {
 		"title": "Este es tu nuevo escritorio.",
 		"subtitle": "Enciende y siente cómodo al usar tu ordenador, desde el inicio. Sin distracciones ni anuncios. Desarrolla más rápido que nunca. Explora la galaxia. Escribe tu próxima novela.",
@@ -198,7 +227,6 @@
 	"Contributors": {
 		"title": "Por la comunidad, para la comunidad.",
 		"subtitle": "Aurora está creada y mantenida por la comunidad, para la comunidad. Somos apasionados en lo que hacemos.",
-		"error": "Los contribuidores no pudieron cargarse. Prueba otra vez luego.",
 		"view-all": "Ver todos los contribuidores",
 		"repo-activity-title": "Actividad del repo",
 		"repo-activity-powered-by": "Impulsado por Repobeats",
@@ -206,9 +234,6 @@
 	},
 	"Stats-Section": {
 		"title": "Estadísticas del proyecto",
-		"previous-slide": "Diapositiva de las previas estadísticas",
-		"next-slide": "Siguiente diapositiva de estadísticas",
-		"go-to-slide": "Ir a {title}",
 		"slides": {
 			"countme": {
 				"title": "Crecimiento de Aurora (countme)",
@@ -234,17 +259,26 @@
 		"no-posts": "No hay publicaciones del blog disponibles",
 		"view-all": "Ver todas las publicaciones del blog"
 	},
+	"Community": {
+		"docs-title": "Encuentra tu camino.",
+		"docs-text": "Guías breves, desde la primera instalación hasta los trucos avanzados.",
+		"docs-install": "Instalar Aurora",
+		"docs-basics": "Primeros pasos",
+		"docs-apps": "Consigue tus aplicaciones",
+		"docs-gaming": "Juegos",
+		"docs-fix": "Resolver problemas de instalación",
+		"devices": "dispositivos usan Aurora cada semana",
+		"charts": "Ver las cifras",
+		"forum-title": "Pregunta sin miedo.",
+		"forum-text": "¿Atascado o con curiosidad? Seguro que alguien ya pasó por ahí.",
+		"discord-title": "Pásate a charlar.",
+		"discord-text": "Habla con la gente que usa y crea Aurora.",
+		"build-title": "Constrúyelo con nosotros.",
+		"build-text": "Código, documentación, arte o traducciones: toda ayuda es bienvenida."
+	},
 	"Docs-Community": {
-		"title": "Documentación y Comunidad",
-		"subtitle": "Si quieres consultar nuestra documentation o contribuir a ella, o simplemente estar en la comunidad, encontrarás todo aquí. Tenemos foros y un servidor de Discord.",
-		"docs-title": "Nuestra documentación",
-		"docs-text": "Consigue ayuda, leyendo la documentación, o contribuye a ella si quieres mejorarla.",
-		"docs-highlight": "El conocimiento a tu alcance.",
 		"contribute-docs": "Contribuye a la documentación",
 		"read-docs": "Leer documentación",
-		"community-title": "Comunidad",
-		"community-text": "Tenemos foros para que hagas preguntas y discutir temas técnicos, o únete a nuestro servidor de Discord para hablar con otros usuarios y desarrolladores de Aurora.",
-		"community-highlight": "Únete a la conversación.",
 		"visit-forums": "Visitar foros",
 		"join-discord": "Unirse al Discord"
 	},

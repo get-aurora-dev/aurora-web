@@ -126,6 +126,19 @@ async function fetchAllRepoContributors(repositories) {
   return { repos, repoContributors: merged };
 }
 
+// Weekly active devices as published by countme, for example "3.1k".
+async function fetchActiveDevices() {
+  try {
+    const badge = await fetchWithRetry(
+      "https://raw.githubusercontent.com/ublue-os/countme/main/badge-endpoints/aurora.json"
+    );
+    return badge.message;
+  } catch (error) {
+    console.warn("Failed to fetch active devices:", error.message);
+    return undefined;
+  }
+}
+
 async function loadExistingCache() {
   try {
     const data = await fs.readFile(CACHE_FILE, "utf-8");
@@ -227,6 +240,7 @@ async function main() {
     githubUsers,
     repos,
     repoContributors,
+    activeDevices: (await fetchActiveDevices()) ?? existingCache?.activeDevices,
   };
 
   // Write cache file

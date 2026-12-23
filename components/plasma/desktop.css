@@ -1,0 +1,84 @@
+/* The Plasma "screen". Everything inside sizes to it, not to the browser. */
+
+.plasma-desktop {
+  --plasma-fill: color-mix(in oklab, var(--plasma-accent) 45%, #202326);
+  --plasma-line: color-mix(in oklab, var(--plasma-accent) 75%, #202326);
+
+  container: plasma / inline-size;
+  position: relative;
+  width: 100%;
+  height: clamp(34rem, 72svh, 54rem);
+  overflow: clip;
+  isolation: isolate;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0b0d14;
+  font-size: 13.33px; /* 10pt, Plasma's default */
+  -webkit-font-smoothing: antialiased;
+  box-shadow: 0 30px 120px -20px
+    color-mix(in oklab, var(--plasma-accent) 55%, transparent);
+  transition: box-shadow 0.6s ease;
+}
+
+.plasma-desktop__wallpaper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.plasma-shell {
+  position: absolute;
+  inset: 0;
+}
+
+.plasma-desktop__windows {
+  position: absolute;
+  inset: 0 0 60px;
+  isolation: isolate;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+/* Peek at Desktop: everything steps aside until it is pressed again. */
+.plasma-desktop__windows[data-peek="true"] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Plasma's panel stops floating while a window is maximized. */
+.plasma-shell[data-maximized="true"] .plasma-desktop__windows {
+  bottom: 44px;
+}
+
+.plasma-shell[data-maximized="true"] .kde-panel {
+  margin: 0;
+  border-radius: 0;
+}
+
+/* Bazaar brings its own frame. */
+.plasma-window[data-maximized="true"] > * {
+  border-width: 0;
+  border-radius: 0;
+}
+
+.plasma-desktop__panel {
+  position: absolute;
+  inset: auto 0 0;
+}
+
+.plasma-notification {
+  position: absolute;
+  right: 8px;
+  bottom: 60px;
+  width: min(360px, calc(100% - 16px));
+  padding: 12px;
+  border-radius: 5px;
+  background: rgba(42, 46, 50, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  color: #fcfcfc;
+  font-size: 14px;
+  animation: plasma-popup-in 0.16s ease-out;
+}
