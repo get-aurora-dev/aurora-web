@@ -38,3 +38,6 @@ next-env.d.ts
 bun.lockb
 
 data/contributors-cache.json
+
+# local notes
+/IDEAS.md
