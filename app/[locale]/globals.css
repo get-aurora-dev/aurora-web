@@ -59,6 +59,8 @@
   --color-aurora-trans-blue: oklch(0.8025 0.1203 226.51);
   --color-aurora-trans-pink: oklch(0.8118 0.0912 6.32);
   --color-aurora-trans-white: oklch(0.9702 0 0);
+  /* White at 5% over the page's gray-950, without the cost of blending. */
+  --color-night: #10131e;
   --color-ublue-darkblue: oklch(0.3001 0.0585 274.3);
   --color-ublue-lightblue: oklch(0.5188 0.234 268.76);
 

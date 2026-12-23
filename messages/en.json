@@ -147,6 +147,24 @@
 			}
 		}
 	},
+	"Keeps-Working": {
+		"title": "It just keeps working.",
+		"subtitle": "Aurora looks after itself, so you can get on with your day.",
+		"updates-title": "Updates take care of themselves.",
+		"updates-text": "Your system and your apps update quietly in the background. Every new version is built and tested before it reaches you.",
+		"rollback-title": "Something off? Go back.",
+		"rollback-text": "Every update is a complete system. If one misbehaves, pick the previous version in the boot menu. Your files stay where they are.",
+		"apps-title": "One store. Thousands of apps.",
+		"apps-text": "Bazaar is your app store, powered by Flathub. Find an app, click install, done.",
+		"apps-link": "Browse Flathub",
+		"hardware-title": "Ready for your hardware.",
+		"hardware-text": "Intel and AMD graphics work out of the box, and Nvidia RTX and GTX 16xx cards get their own edition. Game controllers and many printers are covered too.",
+		"helpers-title": "A little help included.",
+		"helpers-text": "Handy ujust commands set up common software and settings for you, only when you ask.",
+		"open-title": "Open all the way down.",
+		"open-text": "Aurora is built in public from scripts and container files you can read, change and build yourself.",
+		"open-link": "See how it's made"
+	},
 	"For-You": {
 		"title": "How does Aurora fit in for you?",
 		"subtitle": "Here are a few reasons why you should consider using Aurora.",

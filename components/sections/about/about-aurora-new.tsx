@@ -1,8 +1,7 @@
 import Contributors from "@/components/sections/contributors";
 import AboutDocs from "@/components/sections/about/docs";
 import YourNewDesktop from "@/components/sections/about/your-new-desktop";
-import ForYou from "@/components/sections/about/for-you";
-import ParadigmShift from "@/components/sections/about/paradigm-shift";
+import KeepsWorking from "@/components/sections/about/keeps-working";
 import ForDevelopers from "@/components/sections/about/for-developers";
 import { RefObject } from "react";
 import DownloadAurora from "@/components/sections/download/download";
@@ -24,8 +23,7 @@ export default function AboutAuroraNew({
       <div ref={aboutRef} className={"relative z-10 flex flex-row gap-10"}>
         <div className="flex w-full min-w-0 flex-col items-center justify-center gap-28 lg:gap-44">
           <YourNewDesktop />
-          <ParadigmShift />
-          <ForYou />
+          <KeepsWorking />
           <ForDevelopers />
           <Contributors />
           <AboutDocs />
