@@ -1,4 +1,8 @@
 {
+	"Motion": {
+		"pause": "Pause animations",
+		"play": "Play animations"
+	},
 	"Navbar": {
 		"end-user": "About Aurora",
 		"developer": "For Developers",

@@ -1,4 +1,8 @@
 {
+	"Motion": {
+		"pause": "Mettre les animations en pause",
+		"play": "Lancer les animations"
+	},
 	"Navbar": {
 		"end-user": "À propos d'Aurora",
 		"developer": "Pour les développeurs",

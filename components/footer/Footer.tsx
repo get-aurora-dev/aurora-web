@@ -2,15 +2,17 @@
 
 import { CircleArrowUp, GitMerge, GlobeIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { scrollBehavior } from "@/lib/motion";
 import GithubIcon from "../GithubIcon";
 import BlueskyIcon from "../icons/bluesky";
 import MastodonIcon from "../icons/mastodon";
+import { MotionToggle } from "../motion";
 
 export default function Footer() {
   const t = useTranslations("Footer");
 
   const handleScrollUp = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
   };
 
   return (
@@ -27,6 +29,7 @@ export default function Footer() {
           <CircleArrowUp className={"h-10 w-10"} />
           {t("go-up")}
         </button>
+        <MotionToggle className="text-zinc-300 underline-offset-4 hover:underline" />
         <div
           className={
             "flex flex-col items-center justify-center gap-2 p-4 text-xl"

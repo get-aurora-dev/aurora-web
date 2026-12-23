@@ -2,6 +2,8 @@
 @import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
+/* Follows the visitor's choice on the site, see lib/motion.ts. */
+@custom-variant motion-safe (:where(html[data-motion='on']) &);
 
 @utility container {
   margin-inline: auto;
@@ -244,4 +246,98 @@
 
 d-topics-list iframe {
     width: 100% !important;
+}
+
+.stars {
+    background-image: url('/stars.svg');
+}
+
+/* Tiny on purpose: each one is a layer of its own while it twinkles. */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.shooting-star {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 140px;
+    height: 1.5px;
+    background: linear-gradient(to right, transparent, #2eb9df, #9e00ff);
+    opacity: 0;
+    rotate: var(--angle);
+    transform-origin: left;
+}
+
+/* Only opacity and transform move, so the browser can leave it to the GPU. */
+html[data-motion='on'] .star {
+    /* A few steps, so most frames have nothing to redraw. */
+    animation: twinkle 6s steps(10) infinite;
+}
+
+html[data-motion='on'] .shooting-star {
+    animation: shooting-star 5s linear infinite;
+}
+
+@keyframes blur-in {
+    from {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(-50px);
+    }
+}
+
+/* Cards rise in the first time they are scrolled to, see RiseIn. */
+.rise-in {
+    transition:
+        opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1),
+        transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html[data-motion='on'] .rise-in:not([data-arrived]) {
+    opacity: 0;
+    transform: translateY(32px);
+}
+
+@keyframes twinkle {
+    50% {
+        opacity: 0.15;
+    }
+}
+
+@keyframes shooting-star {
+    0% {
+        opacity: 0;
+        transform: translateX(0);
+    }
+    3% {
+        opacity: 1;
+    }
+    16%,
+    100% {
+        opacity: 0;
+        transform: translateX(900px);
+    }
+}
+
+/* Set by usePauseOffscreen. */
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+    animation-play-state: paused !important;
+}
+
+/* Motion switched off: whatever is left happens instantly. */
+html[data-motion='off'] *,
+html[data-motion='off'] *::before,
+html[data-motion='off'] *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
 }

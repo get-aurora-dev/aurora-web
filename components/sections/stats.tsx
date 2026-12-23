@@ -47,7 +47,7 @@ export default function StatsSection() {
 
 	return (
 		<section className="relative w-full bg-gray-950 px-6 py-20 text-white">
-			<StarsBackground starDensity={0.00035} static />
+			<StarsBackground />
 			<div className="relative z-10 mx-auto flex w-full max-w-(--breakpoint-2xl) flex-col gap-10">
 				<h2 className="bg-linear-to-r from-aurora-blue via-aurora-darkblue to-aurora-orangina bg-clip-text text-4xl font-bold text-transparent lg:text-6xl">
 					{t("title")}

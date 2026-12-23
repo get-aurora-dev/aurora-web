@@ -1,4 +1,8 @@
 {
+	"Motion": {
+		"pause": "Animationen anhalten",
+		"play": "Animationen abspielen"
+	},
 	"Navbar": {
 		"end-user": "Über Aurora",
 		"developer": "Für Entwickler",

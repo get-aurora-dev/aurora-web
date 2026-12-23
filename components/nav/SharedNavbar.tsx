@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 import LanguageSelector from "@/components/LanguageSelector";
 import DownloadBtn from "@/components/download-btn";
+import { MotionToggle } from "@/components/motion";
 import { cn } from "@/lib/utils";
 
 interface SharedNavbarProps {
@@ -124,6 +125,10 @@ const SharedNavbar = ({ variant = "page", onScrollTo }: SharedNavbarProps) => {
 
           {/* Right side */}
           <div className="flex max-h-fit flex-row items-center justify-center gap-2 text-lg">
+            <MotionToggle
+              iconOnly
+              className="rounded-md p-2.5 transition-colors hover:bg-white/10"
+            />
             <LanguageSelector />
             <DownloadBtn
               onClick={() => {
@@ -246,6 +251,7 @@ const SharedNavbar = ({ variant = "page", onScrollTo }: SharedNavbarProps) => {
               >
                 {t("art")}
               </Link>
+              <MotionToggle />
             </div>
           </div>
         </div>

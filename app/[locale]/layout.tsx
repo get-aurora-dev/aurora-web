@@ -7,6 +7,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { locales, type Locale } from "@/i18n/config";
 import Footer from "@/components/footer/Footer";
+import { motionScript } from "@/lib/motion";
 
 const geist = Geist({ subsets: ["latin"] });
 const siteUrl = new URL("https://getaurora.dev");
@@ -66,8 +67,10 @@ export default async function RootLayout({
   const messages = (await import(`../../messages/${locale}.json`)).default;
 
   return (
-    <html lang={locale}>
-      <head></head>
+    <html lang={locale} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionScript }} />
+      </head>
       <body className={geist.className}>
         <DiscourseScript />
         <link rel="icon" href="/favicon.ico" sizes="any" />

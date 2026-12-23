@@ -1,4 +1,8 @@
 {
+	"Motion": {
+		"pause": "Wstrzymaj animacje",
+		"play": "Odtwórz animacje"
+	},
 	"Navbar": {
 		"end-user": "O Aurorze",
 		"developer": "Dla deweloperów",

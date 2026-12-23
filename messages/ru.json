@@ -1,4 +1,8 @@
 {
+	"Motion": {
+		"pause": "Остановить анимацию",
+		"play": "Включить анимацию"
+	},
 	"Navbar": {
 		"end-user": "О Aurora",
 		"developer": "For Developers",
