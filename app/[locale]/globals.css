@@ -225,7 +225,7 @@
   flex-direction: column;
 }
 
-/* Northern lights, behind the hero. */
+/* Northern lights, behind the hero and the footer. */
 @utility aurora-glow {
   position: absolute;
   inset: 35% -10% 0;

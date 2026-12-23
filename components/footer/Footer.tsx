@@ -6,7 +6,9 @@ import { scrollBehavior } from "@/lib/motion";
 import GithubIcon from "../GithubIcon";
 import BlueskyIcon from "../icons/bluesky";
 import MastodonIcon from "../icons/mastodon";
+import Glorp from "./Glorp";
 import { MotionToggle } from "../motion";
+import { StarsBackground } from "../ui/stars-background";
 
 export default function Footer() {
   const t = useTranslations("Footer");
@@ -19,9 +21,14 @@ export default function Footer() {
     <>
       <footer
         className={
-          "flex min-h-[30vh] w-full flex-col items-center justify-center gap-4 bg-gray-800 p-12 text-center text-white lg:p-0"
+          "relative isolate flex min-h-[30vh] w-full flex-col items-center justify-center gap-4 overflow-hidden bg-gray-950 p-12 text-center text-white lg:p-0"
         }
       >
+        {/* Taller than the footer, so the glow is brightest at the page's end. */}
+        <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[130%]">
+          <div className="aurora-glow" />
+        </div>
+        <StarsBackground className="-z-10" />
         <button
           className={"mt-5 flex flex-row items-center justify-center gap-5"}
           onClick={handleScrollUp}
@@ -101,12 +108,7 @@ export default function Footer() {
           </a>
         </div>
         <div className={"mb-3 text-sm italic"}>{t("not-affiliated")}</div>
-        <div>
-          <div className={"text-xl font-bold italic"}>
-            Deploying Linux to your machine, please wait...
-          </div>
-          <img alt={"Linux being sucked up by an alien ship"} className={"scale-50"} src={"/glorp.png"} />
-        </div>
+        <Glorp />
       </footer>
     </>
   );
