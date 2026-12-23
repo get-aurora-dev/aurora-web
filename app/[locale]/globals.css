@@ -86,6 +86,11 @@
       height: 0;
     }
   }
+  @keyframes bazaar-install {
+    from {
+      transform: scaleX(0);
+    }
+  }
   @keyframes meteor {
     0% {
       transform: rotate(var(--angle)) translateX(0);

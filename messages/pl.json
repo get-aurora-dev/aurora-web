@@ -173,6 +173,14 @@
 		"homebrew-text": "Aurora automatycznie zawiera Homebrew, co ułatwia odkrywanie, instalowanie i aktualizowanie ulubionych narzędzi CLI. Znajdź tysiące bibliotek i narzędzi, które nie ingerują w Twój system.",
 		"homebrew-highlight": "Narzędzia deweloperskie nigdy nie były tak wygodne."
 	},
+	"Plasma-Demo": {
+		"label": "Interaktywny podgląd pulpitu Aurory",
+		"hint": "Ten pulpit działa naprawdę. Otwórz menu, wypróbuj terminal, zmień tapetę.",
+		"wallpaper": "Tapeta",
+		"not-here": "{app} czeka na Ciebie w prawdziwej Aurorze. To tylko mały podgląd.",
+		"get-aurora": "Pobierz Aurorę",
+		"close": "Zamknij"
+	},
 	"Your-New-Desktop": {
 		"title": "To jest Twój nowy pulpit.",
 		"subtitle": "Włącz komputer i poczuj się jak w domu, od pierwszego momentu. Bez rozpraszaczy ani reklam. Twórz szybciej niż kiedykolwiek. Eksploruj Galaktykę. Napisz swoją następną powieść.",

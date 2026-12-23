@@ -175,6 +175,14 @@
 		"homebrew-text": "Aurora automatically includes Homebrew with every installation, making it easy to discover, install and keep your favorite CLI tools up to date. Find thousands of libraries and tools in the brew libraries, safely integrated to never mess with your host system.",
 		"homebrew-highlight": "Dev tooling has never been more convenient."
 	},
+	"Plasma-Demo": {
+		"label": "Interactive preview of the Aurora desktop",
+		"hint": "This is a recreation of KDE inside the browser. Interact with it to get a rough feel for the Aurora desktop experience.",
+		"wallpaper": "Wallpaper",
+		"not-here": "{app} is waiting for you on the real thing. This is just a small preview.",
+		"get-aurora": "Get Aurora",
+		"close": "Close"
+	},
 	"Your-New-Desktop": {
 		"title": "This is your new desktop.",
 		"subtitle": "Power on and feel right at home when using your computer, from the first moment on. No distractions or ads. Develop faster than ever before. Explore the galaxy. Write your next novel.",

@@ -173,6 +173,14 @@
 		"homebrew-text": "Aurora incluye Homebrew, facilitando descubrir, instalar y mantener tus herramientas CLI favoritas actualizadas. Encuentra miles de librerías y herramientas en Brew, integradas para que no conflicten con tu sistema.",
 		"homebrew-highlight": "Las herramientas de desarollo nunca habían sido tan prácticas."
 	},
+	"Plasma-Demo": {
+		"label": "Vista previa interactiva del escritorio de Aurora",
+		"hint": "Este funciona de verdad. Abre el menú, prueba la terminal, cambia el fondo de pantalla.",
+		"wallpaper": "Fondo de pantalla",
+		"not-here": "{app} te espera en el Aurora de verdad. Esto es solo una pequeña vista previa.",
+		"get-aurora": "Obtener Aurora",
+		"close": "Cerrar"
+	},
 	"Your-New-Desktop": {
 		"title": "Este es tu nuevo escritorio.",
 		"subtitle": "Enciende y siente cómodo al usar tu ordenador, desde el inicio. Sin distracciones ni anuncios. Desarrolla más rápido que nunca. Explora la galaxia. Escribe tu próxima novela.",

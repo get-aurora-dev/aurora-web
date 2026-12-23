@@ -175,6 +175,14 @@
 		"homebrew-text": "Aurora beinhaltet den Paketmanager Homebrew bei jeder Installation, was es einfach macht, deine Lieblings-CLI-Tools zu entdecken, zu installieren und aktuell zu halten. Finde tausende Bibliotheken und Tools in den Brew-Bibliotheken, sicher integriert, damit dein System sauber bleibt.",
 		"homebrew-highlight": "Dev-Tooling war noch nie bequemer."
 	},
+	"Plasma-Demo": {
+		"label": "Interaktive Vorschau des Aurora-Desktops",
+		"hint": "Der hier ist live. Öffne das Startmenü, probiere das Terminal aus, wechsle das Hintergrundbild.",
+		"wallpaper": "Hintergrundbild",
+		"not-here": "{app} wartet im echten Aurora auf dich. Das hier ist nur eine kleine Vorschau.",
+		"get-aurora": "Aurora holen",
+		"close": "Schließen"
+	},
 	"Your-New-Desktop": {
 		"title": "Das ist dein neuer Desktop.",
 		"subtitle": "Schalte deinen Computer ein und fühle dich sofort Zuhause. Keine Ablenkungen oder Werbung. Entwickle schneller als je zuvor. Erkunde die Galaxie. Schreibe deinen nächsten Roman.",

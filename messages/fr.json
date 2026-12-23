@@ -175,6 +175,14 @@
 		"homebrew-text": "Aurora intègre Homebrew par défaut, facilitant ainsi la découverte, l'installation et la mise à jour de vos outils CLI favoris. Trouvez des milliers de bibliothèques et d'outils dans le catalogue brew. Brew s'intègre parfaitement en parallèle de votre système hôte.",
 		"homebrew-highlight": "Des outils de développement facilement accessibles."
 	},
+	"Plasma-Demo": {
+		"label": "Aperçu interactif du bureau Aurora",
+		"hint": "Celui-ci est interactif. Ouvrez le menu, essayez le terminal, changez le fond d'écran.",
+		"wallpaper": "Fond d'écran",
+		"not-here": "{app} vous attend sur le véritable Aurora. Ceci n'est qu'un petit aperçu.",
+		"get-aurora": "Obtenir Aurora",
+		"close": "Fermer"
+	},
 	"Your-New-Desktop": {
 		"title": "Voici votre nouveau bureau.",
 		"subtitle": "Sentez-vous comme chez vous dès les premiers instants. Sans distraction ni publicité. Développez plus vite que jamais. Explorez la galaxie. Écrivez votre prochain roman.",

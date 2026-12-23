@@ -47,6 +47,14 @@ export default function Footer() {
         </div>
         <a className={"underline underline-offset-4"} href={"https://www.youtube.com/watch?v=K0HSD_i2DvA"}>{t("built-with-love")}</a>
         <div>Logos have been crafted by Delphic Melody (@delphicmelody on Discord) and @zandrro. ❤️</div>
+        <div>
+          Desktop preview icons from{" "}
+          <a className={"underline underline-offset-4"} href={"https://invent.kde.org/frameworks/breeze-icons"}>KDE Breeze</a>{" "}
+          (LGPL-3.0),{" "}
+          <a className={"underline underline-offset-4"} href={"https://github.com/kolunmi/bazaar"}>Bazaar</a>{" "}
+          (GPL-3.0) and{" "}
+          <a className={"underline underline-offset-4"} href={"https://flathub.org"}>Flathub</a>.
+        </div>
         <div
           className={
             "mb-5 flex w-full flex-col items-center justify-center gap-5 underline underline-offset-4 lg:w-fit lg:flex-row"
