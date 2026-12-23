@@ -27,10 +27,10 @@ export default function AboutAuroraNew({
           <KdePlasma />
           <KeepsWorking />
           <ForDevelopers />
-          <Contributors />
-          <AboutDocs />
-          <NewsFromBlog newsRef={newsRef} />
           <DownloadAurora downloadRef={downloadRef} />
+          <AboutDocs />
+          <Contributors />
+          <NewsFromBlog newsRef={newsRef} />
         </div>
       </div>
     </main>

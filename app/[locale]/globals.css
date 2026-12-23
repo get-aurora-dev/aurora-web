@@ -225,6 +225,20 @@
   flex-direction: column;
 }
 
+/* Northern lights, behind the hero. */
+@utility aurora-glow {
+  position: absolute;
+  inset: 35% -10% 0;
+  pointer-events: none;
+  filter: blur(60px);
+  opacity: 0.55;
+  background:
+    radial-gradient(40% 45% at 22% 60%, var(--color-aurora-darkblue), transparent),
+    radial-gradient(45% 35% at 55% 72%, var(--color-aurora-purple), transparent),
+    radial-gradient(35% 40% at 82% 55%, var(--color-aurora-lightred), transparent);
+  mask-image: linear-gradient(transparent, #000 40%, #000 60%, transparent);
+}
+
 @utility serif-font {
   font-family: 'Poltawski Nowy', serif;
   font-weight: 700;

@@ -29,7 +29,11 @@ export default function Home() {
 		<div>
 			<SharedNavbar variant="home" onScrollTo={handleScrollTo} />
 			<main className="min-h-dvh">
-				<Hero introRef={introRef} aboutRef={aboutRef} />
+				<Hero
+					introRef={introRef}
+					aboutRef={aboutRef}
+					downloadRef={downloadRef}
+				/>
 				<AboutAuroraNew
 					aboutRef={aboutRef}
 					downloadRef={downloadRef}

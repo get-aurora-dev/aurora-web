@@ -165,6 +165,13 @@
 		"open-text": "Aurora is built in public from scripts and container files you can read, change and build yourself.",
 		"open-link": "See how it's made"
 	},
+	"Install-Steps": {
+		"download-title": "Download",
+		"download-text": "Pick your graphics card above and save the ISO file.",
+		"flash-title": "Flash",
+		"boot-title": "Boot",
+		"boot-text": "Back up your files, restart from the USB drive and follow the installer."
+	},
 	"For-You": {
 		"title": "How does Aurora fit in for you?",
 		"subtitle": "Here are a few reasons why you should consider using Aurora.",
