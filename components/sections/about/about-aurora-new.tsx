@@ -1,5 +1,4 @@
-import Contributors from "@/components/sections/contributors";
-import AboutDocs from "@/components/sections/about/docs";
+import Community from "@/components/sections/about/community";
 import KdePlasma from "@/components/sections/about/kde-plasma";
 import YourNewDesktop from "@/components/sections/about/your-new-desktop";
 import KeepsWorking from "@/components/sections/about/keeps-working";
@@ -28,8 +27,7 @@ export default function AboutAuroraNew({
           <KeepsWorking />
           <ForDevelopers />
           <DownloadAurora downloadRef={downloadRef} />
-          <AboutDocs />
-          <Contributors />
+          <Community />
           <NewsFromBlog newsRef={newsRef} />
         </div>
       </div>

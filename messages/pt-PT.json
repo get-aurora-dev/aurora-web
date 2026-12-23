@@ -229,7 +229,6 @@
 	"Contributors": {
 		"title": "Para a comunidade, pela comunidade.",
 		"subtitle": "Aurora é feito e mantido pela comunidade, para a comunidade. Somos apaixonados pelo que fazemos.",
-		"error": "Os contribuidores não puderam ser carregados. Tenta novamente mais tarde.",
 		"view-all": "Ver todos os contribuidores",
 		"repo-activity-title": "Atividade do Repositório",
 		"repo-activity-powered-by": "Com tecnologia Repobeats",
@@ -237,9 +236,6 @@
 	},
 	"Stats-Section": {
 		"title": "Estatísticas do Projeto",
-		"previous-slide": "Slide de estatísticas anterior",
-		"next-slide": "Slide de estatísticas seguinte",
-		"go-to-slide": "Ir para {title}",
 		"slides": {
 			"countme": {
 				"title": "Crescimento do Aurora (countme)",
@@ -265,17 +261,26 @@
 		"no-posts": "Sem publicações de blogue disponíveis",
 		"view-all": "Ver todas as publicações do blogue"
 	},
+	"Community": {
+		"docs-title": "Encontra o teu caminho.",
+		"docs-text": "Guias curtos, da primeira instalação aos truques avançados.",
+		"docs-install": "Instalar o Aurora",
+		"docs-basics": "Primeiros passos",
+		"docs-apps": "Obter aplicações",
+		"docs-gaming": "Jogos",
+		"docs-fix": "Resolver problemas de instalação",
+		"devices": "dispositivos usam o Aurora todas as semanas",
+		"charts": "Ver os números",
+		"forum-title": "Pergunta à vontade.",
+		"forum-text": "Estás com dificuldades ou só com curiosidade? Alguém já deve ter passado por isso.",
+		"discord-title": "Junta-te à conversa.",
+		"discord-text": "Fala com as pessoas que usam e constroem o Aurora.",
+		"build-title": "Constrói connosco.",
+		"build-text": "Código, documentação, arte ou traduções: toda a ajuda é bem-vinda."
+	},
 	"Docs-Community": {
-		"title": "Documentação e Comunidade",
-		"subtitle": "Se queres consultar a nossa documentação, contribuir para ela ou precisas de ajuda / queres conviver na nossa comunidade, irás encontrá-la aqui. Temos fóruns e um servidor Discord.",
-		"docs-title": "A nossa documentação",
-		"docs-text": "Obtém ajuda ao ler a documentação, ou contribui para ela se quiseres melhorá-la.",
-		"docs-highlight": "Conhecimento ao alcance dos teus dedos.",
 		"contribute-docs": "Contribuir para a Documentação",
 		"read-docs": "Ler Documentação",
-		"community-title": "Comunidade",
-		"community-text": "Temos fóruns para fazeres perguntas e discutires tópicos técnicos, ou junta-te ao nosso servidor Discord para conviver e conversar com outros utilizadores e programadores Aurora.",
-		"community-highlight": "Junta-te à conversa.",
 		"visit-forums": "Visitar Fóruns",
 		"join-discord": "Juntar ao Discord"
 	},

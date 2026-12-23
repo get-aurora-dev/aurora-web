@@ -3,7 +3,6 @@
 import SharedNavbar from "@/components/nav/SharedNavbar";
 import AboutAuroraNew from "@/components/sections/about/about-aurora-new";
 import Hero from "@/components/sections/hero";
-import StatsSection from "@/components/sections/stats";
 import { scrollBehavior } from "@/lib/motion";
 import { type RefObject, useCallback, useRef } from "react";
 
@@ -39,7 +38,6 @@ export default function Home() {
 					downloadRef={downloadRef}
 					newsRef={newsRef}
 				/>
-				<StatsSection />
 			</main>
 		</div>
 	);
